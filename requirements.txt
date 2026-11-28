@@ -6,8 +6,10 @@ torchvision>=0.15.0
 timm>=1.0.0
 pillow>=10.0.0
 
-# Data analysis & publication figure generation
+# Data analysis, dataset I/O, & publication figure generation
 numpy>=1.24.0
 pandas>=2.0.0
 scipy>=1.10.0
 matplotlib>=3.8.0
+h5py>=3.8.0
+gdown>=4.7.0

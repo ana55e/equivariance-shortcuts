@@ -55,8 +55,8 @@ equivariance-shortcuts/
 │   ├── generate_figures.py            # Standalone script reproducing all 9 figures from data/
 │   └── fig1..fig9.{pdf,png}           # All 9 paper figures (vector PDF + 300 DPI PNG)
 └── paper/                             # Self-contained Overleaf-ready JMLR LaTeX bundle
-    ├── main.tex                       # Complete JMLR draft (clean, 0 errors)
-    ├── references.bib                 # 43 verified BibTeX references
+    ├── main.tex                       # Complete JMLR draft (6.0 in width, 0 errors)
+    ├── references.bib                 # 47 verified BibTeX references (all cited)
     ├── README.md                      # Overleaf compile & official jmlr2e.sty instructions
     └── figures/fig1..fig9.pdf         # Synced vector PDFs referenced by main.tex
 ```
@@ -85,44 +85,45 @@ python figures/generate_figures.py
 # Exact float64 sanity gates on SmallCNN, FlipGCNN, hardflip, hardshift
 python src/experiment.py --sanity-only
 
-# Main 60-epoch CIFAR-10 per-channel loss comparison (3 seeds)
-python src/experiment.py --epochs 60 --equi-norm channel --seeds 0 1 2 --out results_e60_chan
+# Main 60-epoch CIFAR-10 per-channel loss comparison (all 4 arms, 3 seeds)
+python src/experiment.py --epochs 60 --arms none,equi,aug,augequi --equi-norm channel --seed 0 1 2 --out results_e60_chan
 
-# Regular-representation FlipGCNN control (50k and RandomCrop)
-python src/experiment.py --epochs 60 --archs cnn --arms none --hard gflip --seeds 0 1 2 --out results_e60_gcnn
-python src/experiment.py --epochs 60 --archs cnn --arms none --hard gflip --base-aug crop --seeds 0 1 2 --out results_e60_bcrop_gcnn
+# Regular-representation FlipGCNN control (50k, 5k at 300 epochs, and RandomCrop)
+python src/experiment.py --epochs 60 --archs cnn --arms none --hard gflip --seed 0 1 2 --out results_e60_gcnn
+python src/experiment.py --epochs 300 --subset 5000 --archs cnn --arms none --hard gflip --seed 0 1 2 --out results_d5k_gcnn
+python src/experiment.py --epochs 60 --archs cnn --arms none --hard gflip --base-aug crop --seed 0 1 2 --out results_e60_bcrop_gcnn
 
-# CIFAR-100 with RandomCrop
-python src/experiment.py --epochs 60 --dataset cifar100 --base-aug crop --equi-norm channel --seeds 0 1 2 --out results_e60_c100_bcrop
+# CIFAR-100 with RandomCrop (all 4 arms, 3 seeds)
+python src/experiment.py --epochs 60 --dataset cifar100 --base-aug crop --arms none,equi,aug,augequi --equi-norm channel --seed 0 1 2 --out results_e60_c100_bcrop
 
 # SER patch-wise contrastive loss at our attachment point
-python src/experiment.py --epochs 60 --equi-norm ser --le 0.5 --seeds 0 1 2 --out results_e60_ser
+python src/experiment.py --epochs 60 --arms none,equi,aug,augequi --equi-norm ser --le 0.5 --seed 0 1 2 --out results_e60_ser
 ```
 
 ### 4. Reproducing Tier-2 Benchmark & Interventions (`src/experiment_tier_2.py`)
 
 ```bash
 # Main 720-run D4 grid (4 datasets x 5 backbones x 3 label fractions x 4 arms x 3 seeds)
-python src/experiment_tier_2.py --datasets eurosat  --out t2_eurosat
-python src/experiment_tier_2.py --datasets pcam     --out t2_pcam
-python src/experiment_tier_2.py --datasets cifar100 --out t2_cifar100
-python src/experiment_tier_2.py --datasets pets     --out t2_pets
+python src/experiment_tier_2.py --datasets eurosat  --seed 0 1 2 --out t2_eurosat
+python src/experiment_tier_2.py --datasets pcam     --seed 0 1 2 --out t2_pcam
+python src/experiment_tier_2.py --datasets cifar100 --seed 0 1 2 --out t2_cifar100
+python src/experiment_tier_2.py --datasets pets     --seed 0 1 2 --out t2_pets
 
 # True-symmetry hflip control at 1% labels
-python src/experiment_tier_2.py --datasets pets cifar100 --backbones ours coatnet0 vit_s16 \
-    --fracs 0.01 --groups flip --arms aug equi augequi --out t2_flip
+python src/experiment_tier_2.py --datasets pets,cifar100 --backbones ours,coatnet0,vit_s16 \
+    --fracs 0.01 --groups flip --arms aug,equi,augequi --seed 0 1 2 --out t2_flip
 
 # Lambda sensitivity sweep at 1% labels (equi arm)
-python src/experiment_tier_2.py --datasets pets cifar100 pcam --backbones ours coatnet0 vit_s16 \
-    --fracs 0.01 --arms equi --le 0.1 --out t2_le0.1
-python src/experiment_tier_2.py --datasets pets cifar100 pcam --backbones ours coatnet0 vit_s16 \
-    --fracs 0.01 --arms equi --le 0.3 --out t2_le0.3
+python src/experiment_tier_2.py --datasets pets,cifar100,pcam --backbones ours,coatnet0,vit_s16 \
+    --fracs 0.01 --arms equi --le 0.1 --seed 0 1 2 --out t2_le0.1
+python src/experiment_tier_2.py --datasets pets,cifar100,pcam --backbones ours,coatnet0,vit_s16 \
+    --fracs 0.01 --arms equi --le 0.3 --seed 0 1 2 --out t2_le0.3
 
 # Attachment intervention: --phi both (1+1+1) vs matched-total-weight --phi fused --le 3
-python src/experiment_tier_2.py --datasets pets cifar100 --backbones ours \
-    --fracs 0.01 --arms equi augequi --phi both --out t2_phi_both
-python src/experiment_tier_2.py --datasets pets cifar100 --backbones ours \
-    --fracs 0.01 --arms equi augequi --phi fused --le 3 --out t2_le3_ours
+python src/experiment_tier_2.py --datasets pets,cifar100 --backbones ours \
+    --fracs 0.01 --arms equi,augequi --phi both --seed 0 1 2 --out t2_phi_both
+python src/experiment_tier_2.py --datasets pets,cifar100 --backbones ours \
+    --fracs 0.01 --arms equi,augequi --phi fused --le 3 --seed 0 1 2 --out t2_le3_ours
 ```
 
 ### 5. Collecting Results & Parsing Training Logs
