@@ -4,7 +4,7 @@ This folder is self-contained and compiles directly on Overleaf (`6.0 in` JMLR t
 
 ## Contents
 - `main.tex` — Complete JMLR-styled manuscript (normalizer exploits & closure, architectural attachment & shift transfer, pretrained $D_4$ benchmark & causal interventions, proofs, auxiliary analyses, and Tier-1 control tables).
-- `references.bib` — Clean BibTeX bibliography (`natbib` / `plainnat`, 47 verified entries, all cited).
+- `references.bib` — Clean BibTeX bibliography (`natbib` / `plainnat`, 46 verified entries, all cited).
 - `figures/fig1_*.pdf` through `figures/fig9_*.pdf` — High-resolution vector PDF figures.
 
 ## Compiling in Overleaf
@@ -14,5 +14,5 @@ This folder is self-contained and compiles directly on Overleaf (`6.0 in` JMLR t
 
 ## Before JMLR Submission
 1. Download `jmlr2e.sty` from https://github.com/JmlrOrg/jmlr-style-file and place it next to `main.tex`.
-2. Follow the commented switchover checklist at the top of `main.tex` (swap the standalone header for `\usepackage{jmlr2e}` and remove the `geometry`, `fancyhdr`, `amsthm`, `natbib`, `\newtheorem`, and `\bibliographystyle` lines that `jmlr2e.sty` already provides).
-3. Replace the placeholder email `anas.hajbi@institution.edu` with your institutional email address.
+2. Follow the 6-step commented switchover checklist at the top of `main.tex` (swap the standalone header for `\usepackage{jmlr2e}`, remove conflicting preamble declarations, wrap keywords in `\begin{keywords}...\end{keywords}`, add `\acks{...}` before `\appendix`, and keep `placeins` + the float-placement block).
+3. Add your public code/data repository URL in the manuscript before submission.

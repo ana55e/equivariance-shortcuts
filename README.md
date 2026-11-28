@@ -56,7 +56,7 @@ equivariance-shortcuts/
 │   └── fig1..fig9.{pdf,png}           # All 9 paper figures (vector PDF + 300 DPI PNG)
 └── paper/                             # Self-contained Overleaf-ready JMLR LaTeX bundle
     ├── main.tex                       # Complete JMLR draft (6.0 in width, 0 errors)
-    ├── references.bib                 # 47 verified BibTeX references (all cited)
+    ├── references.bib                 # 46 verified BibTeX references (all cited)
     ├── README.md                      # Overleaf compile & official jmlr2e.sty instructions
     └── figures/fig1..fig9.pdf         # Synced vector PDFs referenced by main.tex
 ```

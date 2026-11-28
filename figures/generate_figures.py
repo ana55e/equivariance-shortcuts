@@ -142,25 +142,26 @@ def mstd(sub, col):
 
 
 # ==============================================================================
-# FIGURE 1: Three-Way Reward-Hacking Taxonomy & Per-Channel Fix (Theorem 2)
+# FIGURE 1: Three-Way Reward-Hacking Taxonomy & Per-Channel Fix (Prop. 3.1)
 # ==============================================================================
 def make_fig1():
-    fig, axes = plt.subplots(1, 3, figsize=(14.6, 4.4), gridspec_kw={'width_ratios': [1.18, 1.05, 1.05]})
-    fig.subplots_adjust(wspace=0.30)
+    # 8.6 in wide -> 6.0/8.6 = 0.698x in JMLR, so >=10.0 pt here prints at >=7.0 pt!
+    fig = plt.figure(figsize=(8.6, 7.5))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.05, 1.05], hspace=0.42, wspace=0.28)
 
-    # --- Panel A: Naive D_flip vs True Dpc_flip (dumbbell / grouped bar on 60e C10 flip)
-    ax = axes[0]
+    # --- Panel A (top full width): Naive D_pat vs True D_pc dumbbell on 60e C10 flip
+    ax = fig.add_subplot(gs[0, :])
     entries = [
-        ('Hybrid', 'hybrid', 'equi', 'total',   'Hybrid\nTotal (E)'),
-        ('Hybrid', 'hybrid', 'equi', 'split',   'Hybrid\nSplit (E)'),
-        ('Hybrid', 'hybrid', 'augequi', 'split','Hybrid\nSplit (AE)'),
-        ('Hybrid', 'hybrid', 'equi', 'ser',     'Hybrid\nSER (E)'),
-        ('Hybrid', 'hybrid', 'augequi', 'channel', 'Hybrid\nChannel (AE)'),
-        ('ViT',    'vit',    'equi', 'split',   'ViT\nSplit (E)'),
-        ('ViT',    'vit',    'equi', 'ser',     'ViT\nSER (E)'),
-        ('ViT',    'vit',    'augequi', 'channel', 'ViT\nChannel (AE)'),
-        ('CNN',    'cnn',    'equi', 'split',   'CNN\nSplit (E)'),
-        ('CNN',    'cnn',    'augequi', 'channel', 'CNN\nChannel (AE)'),
+        ('Hybrid', 'hybrid', 'equi', 'total',   'Hybrid · Total (E)'),
+        ('Hybrid', 'hybrid', 'equi', 'split',   'Hybrid · Split (E)'),
+        ('Hybrid', 'hybrid', 'augequi', 'split','Hybrid · Split (AE)'),
+        ('Hybrid', 'hybrid', 'equi', 'ser',     'Hybrid · SER (E)'),
+        ('Hybrid', 'hybrid', 'augequi', 'channel', 'Hybrid · Channel (AE)'),
+        ('ViT',    'vit',    'equi', 'split',   'ViT · Split (E)'),
+        ('ViT',    'vit',    'equi', 'ser',     'ViT · SER (E)'),
+        ('ViT',    'vit',    'augequi', 'channel', 'ViT · Channel (AE)'),
+        ('CNN',    'cnn',    'equi', 'split',   'CNN · Split (E)'),
+        ('CNN',    'cnn',    'augequi', 'channel', 'CNN · Channel (AE)'),
     ]
     y_pos = np.arange(len(entries))
     d_naive, d_true, labels = [], [], []
@@ -170,137 +171,133 @@ def make_fig1():
         d_true.append(mstd(sub, 'Dpc_flip')[0])
         labels.append(lab)
 
-    # Horizontal dumbbell on log scale
     for i, (dn, dt) in enumerate(zip(d_naive, d_true)):
         is_chan = 'Channel' in labels[i]
         col = C['emerald'] if is_chan else C['coral']
-        ax.plot([dn, dt], [i, i], color=col, lw=2.3, alpha=0.85, zorder=2)
+        ax.plot([dn, dt], [i, i], color=col, lw=2.5, alpha=0.88, zorder=2)
         ratio = dt / max(dn, 1e-6)
         if ratio > 2.2:
             mid = np.sqrt(dn * dt)
-            ax.text(mid, i - 0.34, f'{ratio:.0f}× gap', ha='center', va='bottom',
-                    fontsize=8.2, fontweight='bold', color=C['coral'])
+            ax.text(mid, i - 0.30, f'{ratio:.0f}× gap', ha='center', va='bottom',
+                    fontsize=9.8, fontweight='bold', color=C['coral'])
         elif is_chan:
-            ax.text(max(dn, dt) * 1.25, i, f'{dt:.3f} (≈1×)', ha='left', va='center',
-                    fontsize=8.2, fontweight='bold', color=C['emerald'])
+            ax.text(max(dn, dt) * 1.24, i, f'{dt:.3f} (≈1×)', ha='left', va='center',
+                    fontsize=9.8, fontweight='bold', color=C['emerald'])
 
-    ax.scatter(d_naive, y_pos, s=50, color='#FFFFFF', edgecolor=C['navy'], lw=1.6, zorder=4, label=r'Naive global $D_{\mathrm{pat}}$')
-    ax.scatter(d_true, y_pos, s=56, color=C['coral'], edgecolor='#FFFFFF', lw=0.7, zorder=5, label=r'True per-channel $D_{\mathrm{pc}}$')
-    # Overplot emerald dots for channel norm
+    ax.scatter(d_naive, y_pos, s=56, color='#FFFFFF', edgecolor=C['navy'], lw=1.7, zorder=4, label=r'Naive global $D_{\mathrm{pat}}$')
+    ax.scatter(d_true, y_pos, s=62, color=C['coral'], edgecolor='#FFFFFF', lw=0.7, zorder=5, label=r'True per-channel $D_{\mathrm{pc}}$')
     chan_idx = [i for i, l in enumerate(labels) if 'Channel' in l]
-    ax.scatter([d_true[i] for i in chan_idx], chan_idx, s=60, color=C['emerald'], edgecolor='#FFFFFF', lw=0.7, zorder=6)
+    ax.scatter([d_true[i] for i in chan_idx], chan_idx, s=66, color=C['emerald'], edgecolor='#FFFFFF', lw=0.7, zorder=6)
 
     ax.set_xscale('log')
-    ax.set_xlim(1.3e-3, 1.30)
+    ax.set_xlim(1.3e-3, 1.35)
+    ax.set_ylim(-0.7, len(entries) - 0.35)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([l.replace('\n', ' · ') for l in labels], fontsize=8.5)
+    ax.set_yticklabels(labels, fontsize=9.8)
+    ax.tick_params(axis='x', labelsize=9.8)
     ax.invert_yaxis()
-    ax.set_xlabel('Horizontal-Flip Equivariance Defect (log, ↓ lower is better)')
-    ax.set_title('A. Illusion vs. Reality: Naive $D$ vs. True $D_{\\mathrm{pc}}$')
+    ax.set_xlabel('Horizontal-Flip Equivariance Defect (log, ↓ lower is better)', fontsize=10.4)
+    ax.set_title('A. Illusion vs. Reality: Naive Global $D_{\\mathrm{pat}}$ vs. True Per-Channel $D_{\\mathrm{pc}}$ (60e C10)', fontsize=11.0, fontweight='bold')
     ax.grid(True, axis='x', linestyle='--')
-    ax.legend(loc='lower left', fontsize=8.2)
+    ax.legend(loc='lower left', fontsize=9.6, ncol=2, columnspacing=1.0, handletextpad=0.4)
 
-    # --- Panel B: Reward-Hacking Phase Space (eff_channels vs fixed_frac)
-    ax = axes[1]
-    ax.axhspan(0.42, 1.0, xmin=0.0, xmax=0.32, color='#FEE2E2', alpha=0.45, zorder=0)
-    ax.axhspan(0.0, 0.16, xmin=0.75, xmax=1.0, color='#DCFCE7', alpha=0.55, zorder=0)
+    # --- Panel B (bottom left): Exploit Phase Space (eff_channels vs fixed_frac)
+    ax = fig.add_subplot(gs[1, 0])
+    ax.axhspan(0.42, 1.0, xmin=0.0, xmax=0.33, color='#FEE2E2', alpha=0.45, zorder=0)
+    ax.axhspan(0.0, 0.16, xmin=0.73, xmax=1.0, color='#DCFCE7', alpha=0.55, zorder=0)
     ax.text(0.03, 0.96, 'Shortcut Regime\n($\\mathrm{EffCh}\\!\\to\\!1/C$, $\\mathrm{Fix}\\!\\to\\!1$)',
-            fontsize=8.1, fontweight='bold', color='#991B1B', va='top')
-    ax.text(0.87, 0.175, 'Healthy Zone', fontsize=8.3, fontweight='bold', color='#065F46', ha='center', va='bottom')
+            fontsize=9.4, fontweight='bold', color='#991B1B', va='top')
+    ax.text(0.86, 0.175, 'Healthy\nZone', fontsize=9.5, fontweight='bold', color='#065F46', ha='center', va='bottom')
 
     loss_styles = {
         'total':   (C['amber'],   's', 'Total norm'),
         'split':   (C['coral'],   'D', 'Split norm'),
-        'ser':     (C['violet'],  '^', 'SER loss (Lee et al.)'),
-        'channel': (C['emerald'], 'o', 'Channel norm (ours)'),
+        'ser':     (C['violet'],  '^', 'SER loss'),
+        'channel': (C['emerald'], 'o', 'Channel (ours)'),
     }
     flip_e60 = t1_norm[(t1_norm['sym'] == 'flip') & (t1_norm['arm'].isin(['equi', 'augequi']))]
     for loss_k, (col, mk, lab) in loss_styles.items():
         sub = flip_e60[flip_e60['loss'] == loss_k]
-        ax.scatter(sub['eff_channels'], sub['fixed_frac'], c=col, marker=mk, s=58,
+        ax.scatter(sub['eff_channels'], sub['fixed_frac'], c=col, marker=mk, s=56,
                    alpha=0.88, edgecolor='#FFFFFF', lw=0.6, zorder=4, label=lab)
 
-    # Theoretical 1/C markers
     ax.axvline(1/64, color='#991B1B', ls=':', lw=1.1, alpha=0.7)
-    ax.text(1/64 + 0.02, 0.70, r'$1/C_{\mathrm{hyb}}$', fontsize=8.1, color='#991B1B')
 
-    # Annotate key clusters cleanly
-    ax.annotate('Hybrid Split (AE)\n$\\mathrm{EffCh}=0.024$\n$\\mathrm{Fix}=0.84$',
-                xy=(0.024, 0.844), xytext=(0.14, 0.61),
+    ax.annotate('Hybrid Split\n(Fix=0.84)',
+                xy=(0.024, 0.844), xytext=(0.15, 0.62),
                 arrowprops=dict(arrowstyle='->', color='#991B1B', lw=1.0),
-                fontsize=7.8, fontweight='bold', color='#991B1B')
-    ax.annotate('Hybrid SER\n(Fix = 0.38–0.49)',
-                xy=(0.37, 0.43), xytext=(0.50, 0.54),
+                fontsize=9.4, fontweight='bold', color='#991B1B')
+    ax.annotate('Hybrid SER\n(Fix=0.38–0.49)',
+                xy=(0.37, 0.43), xytext=(0.50, 0.50),
                 arrowprops=dict(arrowstyle='->', color=C['violet'], lw=1.0),
-                fontsize=7.9, color=C['violet'], fontweight='bold')
-    ax.annotate('Total norm\nchannel collapse',
-                xy=(0.08, 0.22), xytext=(0.18, 0.26),
-                arrowprops=dict(arrowstyle='->', color=C['amber'], lw=1.0),
-                fontsize=7.9, color='#92400E', fontweight='bold',
-                bbox=dict(boxstyle='round,pad=0.15', fc='#FAFBFD', ec='none', alpha=0.88))
+                fontsize=9.4, color=C['violet'], fontweight='bold')
+    ax.annotate('Total norm\ncollapse',
+                xy=(0.08, 0.08), xytext=(0.24, 0.16),
+                arrowprops=dict(arrowstyle='->', color='#B45309', lw=1.0),
+                fontsize=9.4, color='#92400E', fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.14', fc='#FAFBFD', ec='none', alpha=0.90))
 
     ax.set_xlim(-0.03, 1.04)
     ax.set_ylim(-0.03, 1.00)
-    ax.set_xlabel(r'Effective Channel Participation $\mathrm{EffCh}$ (↑ healthier)')
-    ax.set_ylabel(r'Static Carrier Share $\mathrm{FixedFrac}$ (↓ healthier)')
-    ax.set_title('B. Exploit Phase Space (All 3 Archs, 3 Seeds)')
+    ax.tick_params(labelsize=9.6)
+    ax.set_xlabel(r'Channel Participation $\mathrm{EffCh}$ (↑)', fontsize=10.2)
+    ax.set_ylabel(r'Static Share $\mathrm{FixedFrac}$ (↓)', fontsize=10.2)
+    ax.set_title('B. Exploit Phase Space (3 Archs)', fontsize=10.8, fontweight='bold')
     ax.grid(True, linestyle='--')
-    ax.legend(loc='upper right', fontsize=8.0)
+    ax.legend(loc='upper right', fontsize=9.0, borderpad=0.25, labelspacing=0.22, handletextpad=0.3)
 
-    # --- Panel C: Accuracy vs True Dpc_flip Pareto Frontier (60e C10)
-    ax = axes[2]
+    # --- Panel C (bottom right): Accuracy vs True Dpc_flip Pareto Frontier (60e C10)
+    ax = fig.add_subplot(gs[1, 1])
     arch_mk = {'cnn': 's', 'vit': '^', 'hybrid': 'o'}
     for arch, mk in arch_mk.items():
-        # None & Aug
         for arm, col in [('none', C['slate']), ('aug', C['sky'])]:
             sub = t1_norm[(t1_norm['arch'] == arch) & (t1_norm['arm'] == arm) & (t1_norm['sym'].isin(['', 'flip']))]
             xm, xs = mstd(sub, 'Dpc_flip')
             ym, ys = mstd(sub, 'acc')
-            ax.errorbar(xm, ym*100, yerr=ys*100, fmt=mk, color=col, ms=7, capsize=2.5, lw=1.2,
+            ax.errorbar(xm, ym*100, yerr=ys*100, fmt=mk, color=col, ms=7.2, capsize=2.5, lw=1.3,
                         markeredgecolor='#FFFFFF', markeredgewidth=0.6, zorder=4)
-        # Equi & Augequi for split, ser, channel
         for loss_k, col in [('split', C['coral']), ('ser', C['violet']), ('channel', C['emerald'])]:
             sub = t1_norm[(t1_norm['arch'] == arch) & (t1_norm['sym'] == 'flip') & (t1_norm['arm'] == 'augequi') & (t1_norm['loss'] == loss_k)]
             xm, xs = mstd(sub, 'Dpc_flip')
             ym, ys = mstd(sub, 'acc')
-            ms = 9 if (arch == 'hybrid' and loss_k == 'channel') else 7
+            ms = 9.2 if (arch == 'hybrid' and loss_k == 'channel') else 7.2
             ax.errorbar(xm, ym*100, yerr=ys*100, fmt=mk, color=col, ms=ms, capsize=2.5, lw=1.3,
                         markeredgecolor='#FFFFFF', markeredgewidth=0.7, zorder=5)
 
-    # Connect Hybrid trajectory: none -> aug -> channel augequi
     hyb_pts = []
     for arm, loss_k in [('none', ''), ('aug', ''), ('augequi', 'channel')]:
         sub = t1_norm[(t1_norm['arch'] == 'hybrid') & (t1_norm['arm'] == arm) & (t1_norm['sym'].isin(['', 'flip'])) & (t1_norm['loss'] == loss_k)]
         hyb_pts.append((mstd(sub, 'Dpc_flip')[0], mstd(sub, 'acc')[0]*100))
-    ax.plot([p[0] for p in hyb_pts], [p[1] for p in hyb_pts], color=C['emerald'], ls='--', lw=1.3, alpha=0.7, zorder=2)
+    ax.plot([p[0] for p in hyb_pts], [p[1] for p in hyb_pts], color=C['emerald'], ls='--', lw=1.4, alpha=0.72, zorder=2)
 
-    ax.annotate('Hybrid + Channel AE\n81.95%, $D_{\\mathrm{pc}}=0.021$',
-                xy=hyb_pts[2], xytext=(0.0040, 82.85),
+    ax.annotate('Hybrid + Ch AE\n81.95%, $D_{\\mathrm{pc}}=0.021$',
+                xy=hyb_pts[2], xytext=(0.0022, 82.65),
                 arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.2),
-                fontsize=8.2, fontweight='bold', color='#065F46')
-    ax.annotate('ViT + Channel AE\n$D_{\\mathrm{pc}}=0.0024$ (98.4% agr)',
-                xy=(0.00238, 75.55), xytext=(0.0026, 78.1),
-                arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.0),
-                fontsize=8.0, fontweight='bold', color='#065F46')
+                fontsize=9.4, fontweight='bold', color='#065F46')
+    ax.annotate('ViT + Ch AE\n$D_{\\mathrm{pc}}=0.0024$',
+                xy=(0.00238, 75.6), xytext=(0.0026, 78.3),
+                arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.1),
+                fontsize=9.4, fontweight='bold', color='#065F46')
 
     ax.set_xscale('log')
     ax.set_xlim(1.5e-3, 1.0)
-    ax.set_ylim(71.2, 84.5)
-    ax.set_xlabel(r'True Per-Channel Flip Defect $D_{\mathrm{pc}}$ (log, ↓ lower is better)')
-    ax.set_ylabel('CIFAR-10 Test Accuracy (%, ↑ higher is better)')
-    ax.set_title('C. Accuracy–Equivariance Pareto (60e C10)')
+    ax.set_ylim(71.2, 84.8)
+    ax.tick_params(labelsize=9.6)
+    ax.set_xlabel(r'True Flip Defect $D_{\mathrm{pc}}$ (log, ↓)', fontsize=10.2)
+    ax.set_ylabel('CIFAR-10 Test Acc (%, ↑)', fontsize=10.2)
+    ax.set_title('C. Accuracy–Equivariance Pareto', fontsize=10.8, fontweight='bold')
     ax.grid(True, linestyle='--')
 
-    # Clean dual legend (shapes = arch, colors = method)
     handles = [
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['navy'], ms=6.8, label='Hybrid'),
         Line2D([0], [0], marker='s', color='w', markerfacecolor=C['navy'], ms=6.2, label='CNN'),
         Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=6.8, label='ViT'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['slate'], ms=6.8, label='None'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['sky'], ms=6.8, label='Aug'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['emerald'], ms=6.8, label='Channel AE'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['emerald'], ms=6.8, label='Ch AE'),
     ]
-    ax.legend(handles=handles, loc='lower left', ncol=2, fontsize=8.0, columnspacing=0.8, handletextpad=0.3)
+    ax.legend(handles=handles, loc='lower left', ncol=2, fontsize=9.0, columnspacing=0.6,
+              handletextpad=0.3, borderpad=0.25, labelspacing=0.22)
 
     save_fig(fig, 'fig1_reward_hacking_taxonomy')
 
