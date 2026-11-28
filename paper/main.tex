@@ -75,7 +75,7 @@
         \addr Mohammed VI Polytechnic University (UM6P)\\
         Ben Guerir, Morocco}
 
-\editor{My editor}
+\editor{}
 
 \maketitle
 
@@ -93,7 +93,7 @@ Soft equivariance regularization adds a feature-map symmetry penalty to standard
 \section{Introduction}
 \label{sec:intro}
 
-Symmetry is among the strongest structural priors in machine learning \citep{bronstein2021geometric}. Enforcing exact group equivariance via group-equivariant or steerable convolutions \citep{cohen2016group,weiler2019general} yields clear gains when training from scratch on strictly symmetric domains. Modern vision pipelines, however, rely largely on pretrained backbones (convolutional networks \citealp{he2016deep}, Vision Transformers \citealp{dosovitskiy2021image}, and serial, interleaved, or parallel hybrids \citealp{dai2021coatnet,tu2022maxvit,peng2021conformer,chen2022mobileformer}) that are not architecturally equivariant to reflections or rotations, and are fine-tuned on downstream tasks whose true symmetry group may be partial or misspecified.
+Symmetry is among the strongest structural priors in machine learning \citep{bronstein2021geometric}. Enforcing exact group equivariance via group-equivariant or steerable convolutions \citep{cohen2016group,weiler2019general} yields clear gains when training from scratch on strictly symmetric domains. Modern vision pipelines, however, rely largely on pretrained backbones, including convolutional networks \citep{he2016deep}, Vision Transformers \citep{dosovitskiy2021image}, and serial, interleaved, or parallel hybrids \citep{dai2021coatnet,tu2022maxvit,peng2021conformer,chen2022mobileformer}, that are not architecturally equivariant to reflections or rotations, and are fine-tuned on downstream tasks whose true symmetry group may be partial or misspecified.
 
 This motivates \emph{soft equivariance regularization} \citep{finzi2021residual,wang2022approximately,kim2023regularizing,moskalev2023genuine,lee2026ser}, which adds a penalty $\lambda_e \Lequi(\Phi(g\cdot x), \rho_g \Phi(x))$ to the supervised loss $\Lce$ so that a spatial feature map $\Phi$ approximately commutes with an analytical feature-space action $\rho_g$. Unlike inference-time group averaging \citep{basu2023equituning} or learned canonicalizers \citep{kaba2023equivariance,mondal2023equivariant}, soft regularization keeps inference cost at $1\times$ with zero extra deployment modules. Penalizing $d(\rho_g \Phi(x), \Phi(g\cdot x))$ on a spatial map is a standard recipe. However, raw squared error is minimized trivially by shrinking $\|\Phi\| \to 0$, so implementations either normalize by feature variance or replace squared error with a patch-wise contrastive loss such as Soft Equivariance Regularization (SER, \citealp{lee2026ser}).
 
@@ -126,7 +126,7 @@ Flattening $\Omega$ to $M$ sites for $F = \Phi(x) \in \R^{C\times M}$, split eac
 \end{equation}
 Further split $R_{c,u}(x)$ across $x \sim \mathcal{D}$ into its \emph{input-independent (fixed) template} $\bar{R}_{c,u} = \E_x[R_{c,u}(x)]$ and its \emph{input-dependent (live) residual} $\tilde{R}_{c,u}(x) = R_{c,u}(x) - \bar{R}_{c,u}$.
 
-\begin{remark}[Orthogonal error and live/fixed variance identities]
+\begin{remark}[Orthogonal decompositions]
 \label{rem:split}
 Because $\sum_{u=1}^M R_{c,u}(x) = 0$, $\rho_g \mathbf{1}_M = \mathbf{1}_M$, and $\E_x[\tilde{R}_{c,u}(x)] = 0$, standard Pythagorean and bias--variance orthogonality give, for every channel $c$ and $F_g = \Phi(g\cdot x) = \mu_g \otimes \mathbf{1}_M + R_g$:
 \begin{align}
@@ -153,7 +153,7 @@ All defects are evaluated on held-out test images and normalized by $2\times$ va
     \Dpool^{\mathrm{pc}}(\Phi; g) &= \frac{1}{|\mathcal{C}_{\mathrm{act}}^{\mathrm{pool}}|}\sum_{c \in \mathcal{C}_{\mathrm{act}}^{\mathrm{pool}}} \frac{E_{\mathrm{pool},c}(g)}{2\,v_c^{\mathrm{pool}}}.
     \label{eq:defects}
   \end{align}
-  For a group $G$, $\Dpc^G$ and $\Dpool^{\mathrm{pc},G}$ average over $g \in G \setminus \{e\}$. (In the Tier-1 CSV release, \texttt{Dpooled} is the channel-pooled rather than per-channel pooled defect, with variances computed within evaluation batches of $500$ images, whereas all Tier-2 pooled-defect analyses use per-channel $\Dpool^{\mathrm{pc}}$ in~\eqref{eq:defects}.)
+  For a group $G$, $\Dpc^G$ and $\Dpool^{\mathrm{pc},G}$ average over $g \in G \setminus \{e\}$. (In the accompanying Tier-1 CSV tables, \texttt{Dpooled} is the channel-pooled rather than per-channel pooled defect, with variances computed within evaluation batches of $500$ images, whereas all Tier-2 pooled-defect analyses use per-channel $\Dpool^{\mathrm{pc}}$ in~\eqref{eq:defects}.)
   \item \textbf{Exploit-detection metrics:} Writing $p_c = v_c^{\mathrm{tot}} / \sum_{j=1}^C v_j^{\mathrm{tot}}$, we audit effective channel participation $\EffCh$, static template share $\FixFrac$, spatial energy fraction $\SpFrac$, and variance ratio:
   \begin{align}
     \EffCh(\Phi) &= \frac{1}{C \sum_{c=1}^C p_c^2} \in \left[\tfrac{1}{C},\, 1\right], &
@@ -465,7 +465,7 @@ Figures~\ref{fig:fig5} and~\ref{fig:fig6} and Table~\ref{tab:t2_highlights} summ
 
 \begin{table}[tbp]
 \centering
-\caption{Tier-2 pretrained $224\times 224$ results across all five backbones on true-$D_4$ (EuroSAT, PCam) and misspecified-$D_4$ (Pets, CIFAR-100) regimes (3-seed mean $\pm$ std accuracy in \%, with complete 720-run tables in the data release). Here $r_{45}$ denotes unseen $45^\circ$ accuracy (\%), and $\Dpc$ denotes per-channel $D_4$ defect. \textbf{Bold} indicates the best accuracy in each column within a regime (both entries when tied at the displayed precision).}
+\caption{Tier-2 pretrained $224\times 224$ results across all five backbones on true-$D_4$ (EuroSAT, PCam) and misspecified-$D_4$ (Pets, CIFAR-100) regimes (3-seed mean $\pm$ std accuracy in \%, with complete 720-run tables to be released upon publication). Here $r_{45}$ denotes unseen $45^\circ$ accuracy (\%), and $\Dpc$ denotes per-channel $D_4$ defect. \textbf{Bold} indicates the best accuracy in each column within a regime (both entries when tied at the displayed precision).}
 \label{tab:t2_highlights}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -754,7 +754,7 @@ For a bare linear head $p(x) = \softmax(W\mu(x) + b)$ (as in Tier~1), the softma
 \section{Tier-1 Hard, Boundary, and Multi-Regime Controls}
 \label{app:tables}
 
-Full per-seed CSV tables (summaries, stage diagnostics, and training logs) are distributed in the accompanying code and data release. Tables~\ref{tab:t1_hard_boundary} and~\ref{tab:t1_regimes} report the complete 3-seed summaries of the Tier-1 hard, G-CNN, attachment, boundary, and multi-regime controls referenced in Section~\ref{sec:tier1}.
+Full per-seed CSV tables (summaries, stage diagnostics, and training logs) and code will be released publicly upon publication. Tables~\ref{tab:t1_hard_boundary} and~\ref{tab:t1_regimes} report the complete 3-seed summaries of the Tier-1 hard, G-CNN, attachment, boundary, and multi-regime controls referenced in Section~\ref{sec:tier1}.
 
 \begin{table}[!htbp]
 \centering
