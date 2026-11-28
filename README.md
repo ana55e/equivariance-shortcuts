@@ -55,9 +55,10 @@ equivariance-shortcuts/
 │   ├── generate_figures.py            # Standalone script reproducing all 9 figures from data/
 │   └── fig1..fig9.{pdf,png}           # All 9 paper figures (vector PDF + 300 DPI PNG)
 └── paper/                             # Self-contained Overleaf-ready JMLR LaTeX bundle
-    ├── main.tex                       # Complete JMLR draft (6.0 in width, 0 errors)
+    ├── main.tex                       # Complete JMLR draft (official jmlr2e.sty, 0 errors)
+    ├── jmlr2e.sty                     # Official JMLR style file
     ├── references.bib                 # 46 verified BibTeX references (all cited)
-    ├── README.md                      # Overleaf compile & official jmlr2e.sty instructions
+    ├── README.md                      # Overleaf compile & preprint toggle instructions
     └── figures/fig1..fig9.pdf         # Synced vector PDFs referenced by main.tex
 ```
 

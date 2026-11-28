@@ -1,87 +1,41 @@
 % ============================================================================
-% JMLR-Ready Manuscript (Overleaf Self-Contained Build, 6.0-inch text width)
+% Official JMLR Manuscript (uses jmlr2e.sty)
 % Compiles out of the box with standard Overleaf pdfLaTeX + BibTeX.
-%
-% Before journal submission, switch to official jmlr2e.sty:
-%   1. Place jmlr2e.sty in this folder.
-%   2. Replace \documentclass[11pt,twoside]{article} with:
-%        \documentclass[twoside,11pt]{article}
-%        \usepackage{jmlr2e}
-%        \ShortHeadings{Equivariance Shortcuts and Modular Buffering}{Hajbi}
-%        \firstpageno{1}
-%   3. REMOVE the following standalone declarations already provided by jmlr2e.sty
-%      (keeping them causes "already defined" or option-clash errors):
-%        - \usepackage[margin=1.25in]{geometry}
-%        - \usepackage{fancyhdr} and the \pagestyle{fancy}...\headrulewidth block
-%        - \usepackage{amsthm} and the \newtheorem{...} block
-%        - \usepackage[round,authoryear]{natbib}
-%        - \bibliographystyle{plainnat} (at the end of the document)
-%   4. Replace the standalone title block with \title, \author, \editor, \maketitle.
-%   5. Replace the \textbf{Keywords:} line with \begin{keywords} ... \end{keywords}.
-%   6. Add \acks{...} (funding and compute provider) just before \appendix.
-%   Keep \usepackage{placeins}, the float-placement block, and \emergencystretch:
-%   without them Figures 5--7 move back to the end of the document.
-%   (\qedhere, which needs amsthm, has already been removed from Appendix A.)
+% For an arXiv preprint without the JMLR header/editor line, change
+% \usepackage{jmlr2e} below to \usepackage[preprint]{jmlr2e}.
 % ============================================================================
-\documentclass[11pt,twoside]{article}
+\documentclass[twoside,11pt]{article}
 
-\usepackage[margin=1.25in]{geometry} % Matches JMLR's exact 6.0-inch text width
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{graphicx}
+\usepackage{amsmath,mathtools}
+\usepackage{float}
+\usepackage{jmlr2e} % Official JMLR style (loads epsfig, amssymb, natbib, graphicx, hyperref, plainnat)
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{tabularx}
-\usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage[round,authoryear]{natbib}
-\usepackage{caption}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{fancyhdr}
-\usepackage{placeins} % \FloatBarrier keeps each section's floats local (keep with jmlr2e)
-\usepackage{hyperref}
+\usepackage{placeins} % \FloatBarrier keeps each section's floats local
+\usepackage{lastpage}
 
-% === Float placement (keep with jmlr2e) ===
-% Figures 5--7 exceed default \topfraction (0.7), so [t] alone flushes them at the
-% end of the paper. These limits plus [tbp] keep them inside Section 6.
-\renewcommand{\topfraction}{0.9}
+% === Float placement (Figures 5--7 exceed default \topfraction, so [tbp] + these limits keep them in Section 6) ===
+\renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.07}
+\renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.7}
 \setcounter{topnumber}{2}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-% === JMLR-inspired typography and links ===
-\definecolor{jmlrnavy}{RGB}{22, 48, 92}
 \hypersetup{
-  colorlinks=true,
-  linkcolor=jmlrnavy,
-  citecolor=jmlrnavy,
-  urlcolor=jmlrnavy,
   pdftitle={Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering},
   pdfauthor={Anas Hajbi}
 }
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[CE]{\small\scshape Equivariance Shortcuts and Modular Buffering}
-\fancyhead[CO]{\small\scshape Hajbi}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-
-% === Theorem Environments (remove when enabling jmlr2e.sty) ===
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem{lemma}[proposition]{Lemma}
-\theoremstyle{definition}
-\newtheorem{definition}[proposition]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[proposition]{Remark}
 
 % === Math Shortcuts ===
 \newcommand{\R}{\mathbb{R}}
@@ -105,32 +59,33 @@
 \newcommand{\Lequi}{\mathcal{L}_{\mathrm{equi}}}
 \newcommand{\Lce}{\mathcal{L}_{\mathrm{CE}}}
 
-\captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{15pt}
+
+% === JMLR Headings ===
+% Heading arguments: {volume}{year}{pages}{date submitted}{date published}{paper id}{author-full-names}
+\jmlrheading{27}{2026}{1-\pageref{LastPage}}{--/--}{--/--}{26-0000}{Anas Hajbi}
+\ShortHeadings{Equivariance Shortcuts and Modular Buffering}{Hajbi}
+\firstpageno{1}
 
 \begin{document}
 
-% ============================================================================
-% TITLE BLOCK
-% ============================================================================
-\begin{center}
-  {\LARGE\bfseries Closing Equivariance Shortcuts: Per-Channel Normalized Regularization,\\[4pt]
-  Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering\par}
-  \vspace{14pt}
-  {\large Anas Hajbi\par}
-  \vspace{4pt}
-  {\small\texttt{anas.hajbi@um6p.ma}\par}
-\end{center}
+\title{Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering}
 
-\vspace{6pt}
-\begin{abstract}
-\noindent
+\author{\name Anas Hajbi \email anas.hajbi@um6p.ma \\
+        \addr Mohammed VI Polytechnic University (UM6P)\\
+        Ben Guerir, Morocco}
+
+\editor{My editor}
+
+\maketitle
+
+\begin{abstract}%
 Soft equivariance regularization adds a feature-map symmetry penalty to standard backbones without weight tying or inference overhead. We ask when such penalties enforce genuine equivariance, where they belong, and when they help or harm pretrained fine-tuning. First, variance-normalized spatial equivariance losses admit three normalizer exploits (spatial flattening and channel dominance under pooled normalization, a static symmetric carrier under split normalization, understating per-channel flip defect up to $23.5\times$, and stop-gradient collapse). Our per-channel live-variance loss, with participation and static-carrier diagnostics, closes all three without projectors or negatives. Second, controlled $32\times 32$ experiments show that late-stage soft regularization beats trivially mirror-symmetric kernels (a regular-representation G-CNN still wins for CNNs from scratch) and that, in a parallel CNN--ViT hybrid, the CNN branch restores spatial structure to a positional-embedding-free ViT stream while keeping it exactly shift-equivariant. Third, across 720 ImageNet-pretrained runs with true and misspecified $D_4$ symmetry, the loss cuts feature defect far more than augmentation (94\% vs.\ 19\% median), improves 1\%-label histopathology accuracy on three of four attention backbones, and exposes a 1\%-label failure mode in the monolithic ones, persisting under true flip symmetry in ViT-S/16 and CoAtNet-0, that modular buffering (constraining the hybrid's fusion bridge, not its pretrained branches) substantially mitigates.
 \end{abstract}
 
-\noindent\textbf{Keywords:} equivariance regularization, normalizer exploits, hybrid CNN--ViT architectures, fine-tuning under symmetry misspecification, geometric deep learning.
+\begin{keywords}
+  equivariance regularization, normalizer exploits, hybrid CNN--ViT architectures, fine-tuning under symmetry misspecification, geometric deep learning
+\end{keywords}
 
 % ============================================================================
 % SECTION 1: INTRODUCTION
@@ -690,6 +645,8 @@ Convolutional inductive biases and self-attention have been combined via convolu
 
 Reliable soft equivariance regularization requires closing normalizer exploits at the objective level, attaching the constraint late enough to preserve oriented early features, and matching both the symmetry group and architectural buffering to the fine-tuning data regime. By pairing $\Lequi^{\mathrm{channel}}$ and its diagnostic suite with controlled cross-architecture experiments and causal $1\%$-label interventions, this study provides concrete theoretical boundaries and practical recipes for shortcut-free geometric regularization in modern vision backbones.
 
+\acks{Computing resources for all experiments were provided by Mohammed VI Polytechnic University (UM6P). The author declares no external funding or competing financial interests.}
+
 % ============================================================================
 % APPENDICES
 % ============================================================================
@@ -747,6 +704,7 @@ For $g \in T_s$, let $\Pi_g$ be the circular grid-shift permutation matrix on th
   \item Circular convolutions and GroupNorm in $\mathcal{F}_{\mathrm{CNN}}$ commute with $T_s$ ($\mathcal{F}_{\mathrm{CNN}}(g\cdot x) = \Pi_g \mathcal{F}_{\mathrm{CNN}}(x)$). Without positional embeddings, $\mathcal{F}_{\mathrm{ViT}}^{\mathrm{noPE}}$ and multi-head cross-attention commute with every permutation $\Pi \in S_M$ \citep{vaswani2017attention}, hence with $\Pi_g$. Thus $A_{\mathrm{c2v}}$, $A_{\mathrm{v2c}}$, channel concatenation, and the circular $3\times 3$ fusion layers all commute with $\Pi_g$, yielding $\Phi_{\mathrm{fused}}(g\cdot x) = \Pi_g \Phi_{\mathrm{fused}}(x)$ identically.
   \item For standalone $\mathcal{F}_{\mathrm{ViT}}^{\mathrm{noPE}} + \mathrm{GAP}$, $\frac{1}{M}\mathbf{1}_M^\top \Pi_\pi = \frac{1}{M}\mathbf{1}_M^\top$ for every $\pi \in S_M$, yielding strict $S_M$-invariance. In the parallel hybrid, any non-translation patch permutation $\pi \in S_M \setminus T_s$ breaks at least one \emph{oriented} adjacency between neighboring $s\times s$ patches (which patch lies to the right of, or below, which, since a reflection of patch positions preserves unoriented adjacency but not orientation, so different pixels meet across the boundary). Since the multi-layer CNN branch has non-degenerate kernels whose receptive fields exceed $s$ and depend on cross-boundary pixels, $\mathcal{F}_{\mathrm{CNN}}(\pi\cdot x) \neq \Pi_\pi \mathcal{F}_{\mathrm{CNN}}(x)$ generically, restricting exact equivariance from $S_M$ down to $T_s$.
 \end{enumerate}
+Together, (i) and (ii) establish the proposition.
 \end{proof}
 
 % ============================================================================
@@ -889,7 +847,6 @@ Full per-seed CSV tables (summaries, stage diagnostics, and training logs) are d
 % REFERENCES
 % ============================================================================
 \clearpage
-\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}
