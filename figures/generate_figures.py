@@ -602,76 +602,77 @@ def make_fig3():
 # FIGURE 4: Modular Hybrid Schematic + Tier 2 Stage Buffering Waterfall
 # ==============================================================================
 def make_fig4():
-    fig = plt.figure(figsize=(14.6, 4.7))
-    gs = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.35], wspace=0.22)
+    # 8.4 in wide -> 6.0/8.4 = 0.714x in JMLR, so >=9.8 pt here prints at >=7.0 pt!
+    fig = plt.figure(figsize=(8.4, 8.2))
+    gs = fig.add_gridspec(2, 1, height_ratios=[0.98, 1.18], hspace=0.40)
 
     # --- Panel A: Clean Vector Schematic of Parallel Bidirectional Cross-Attention Hybrid
     ax = fig.add_subplot(gs[0])
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 6.75)
     ax.axis('off')
     ax.set_facecolor('#FFFFFF')
-    ax.set_title('A. Parallel Hybrid & One-Sided Modular Buffering', pad=6)
+    ax.set_title('A. Parallel Hybrid & One-Sided Modular Buffering', fontsize=11.5, fontweight='bold', pad=4)
 
-    def box(x, y, w, h, text, fc, ec, tc='#0F172A', fs=8.0, bold=True, sub=None):
-        p = FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.14,rounding_size=0.25',
+    def box(x, y, w, h, text, fc, ec, tc='#0F172A', fs=10.5, sub_fs=9.8, bold=True, sub=None):
+        p = FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.09,rounding_size=0.22',
                            facecolor=fc, edgecolor=ec, linewidth=1.4, zorder=3)
         ax.add_patch(p)
         if sub:
-            ax.text(x + w/2, y + h*0.64, text, ha='center', va='center', fontsize=fs,
+            ax.text(x + w/2, y + h*0.69, text, ha='center', va='center', fontsize=fs,
                     fontweight='bold' if bold else 'normal', color=tc, zorder=4)
-            ax.text(x + w/2, y + h*0.28, sub, ha='center', va='center', fontsize=fs-1.3,
-                    color='#475569', zorder=4)
+            ax.text(x + w/2, y + h*0.29, sub, ha='center', va='center', fontsize=sub_fs,
+                    color='#334155', zorder=4, linespacing=1.18)
         else:
             ax.text(x + w/2, y + h/2, text, ha='center', va='center', fontsize=fs,
                     fontweight='bold' if bold else 'normal', color=tc, zorder=4)
 
-    def arr(x1, y1, x2, y2, col='#334155', lw=1.3, rad=0.0, ls='-'):
-        a = FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='-|>,head_length=5,head_width=3',
+    def arr(x1, y1, x2, y2, col='#334155', lw=1.45, rad=0.0, ls='-'):
+        a = FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='-|>,head_length=5.5,head_width=3.2',
                             color=col, lw=lw, linestyle=ls,
-                            connectionstyle=f'arc3,rad={rad}', zorder=2)
+                            connectionstyle=f'arc3,rad={rad}', zorder=4)
         ax.add_patch(a)
 
     # Pretrained zone & New bridge zone shading
-    ax.add_patch(FancyBboxPatch((0.2, 5.1), 9.6, 2.82, boxstyle='round,pad=0.1,rounding_size=0.3',
+    ax.add_patch(FancyBboxPatch((0.15, 3.22), 11.7, 2.20, boxstyle='round,pad=0.08,rounding_size=0.26',
                                 facecolor='#F1F5F9', edgecolor='#CBD5E1', ls='--', lw=1.0, zorder=0))
-    ax.text(0.42, 7.68, r'Pretrained Branches ($\eta_{\mathrm{pre}} = 5\times 10^{-5}$)',
-            fontsize=7.2, fontweight='bold', color='#475569', zorder=5,
-            bbox=dict(boxstyle='round,pad=0.14', fc='#F1F5F9', ec='none'))
+    ax.text(0.32, 5.20, r'Pretrained Branches ($\eta_{\mathrm{pre}} = 5\times 10^{-5}$)',
+            fontsize=9.6, fontweight='bold', color='#475569', zorder=5,
+            bbox=dict(boxstyle='round,pad=0.10', fc='#F1F5F9', ec='none'))
 
-    ax.add_patch(FancyBboxPatch((0.2, 0.25), 9.6, 4.45, boxstyle='round,pad=0.1,rounding_size=0.3',
+    ax.add_patch(FancyBboxPatch((0.15, 0.12), 11.7, 2.86, boxstyle='round,pad=0.08,rounding_size=0.26',
                                 facecolor='#ECFDF5', edgecolor='#6EE7B7', ls='--', lw=1.1, zorder=0))
-    ax.text(5.0, 4.44, r'Equivariance Buffer ($\eta_{\mathrm{new}} = 10\,\eta_{\mathrm{pre}}$)',
-            fontsize=7.3, fontweight='bold', color='#065F46', ha='center', zorder=5,
-            bbox=dict(boxstyle='round,pad=0.14', fc='#ECFDF5', ec='none'))
+    ax.text(6.0, 2.80, r'Equivariance Buffer ($\eta_{\mathrm{new}} = 10\,\eta_{\mathrm{pre}}$)',
+            fontsize=9.6, fontweight='bold', color='#065F46', ha='center', zorder=5,
+            bbox=dict(boxstyle='round,pad=0.10', fc='#ECFDF5', ec='none'))
 
-    box(3.3, 8.55, 3.4, 0.95, 'Input Pair  $(x,\\; g\\cdot x)$', '#EFF6FF', C['sky'], fs=8.4)
-    box(0.55, 5.42, 3.85, 1.72, 'CNN Branch', '#FFFFFF', C['sky'], fs=8.3,
+    box(3.8, 5.82, 4.4, 0.72, 'Input Pair  $(x,\\; g\\cdot x)$', '#EFF6FF', C['sky'], fs=10.6)
+    box(0.42, 3.38, 5.18, 1.44, 'CNN Branch', '#FFFFFF', C['sky'], fs=10.6, sub_fs=9.8,
         sub='ResNet-50 L3 (14×14)\nstays anchored: $D_{\\mathrm{pc}}\\approx$ 0.65–0.76')
-    box(5.6, 5.42, 3.85, 1.72, 'ViT Branch', '#FFFFFF', C['amber'], fs=8.3,
+    box(6.40, 3.38, 5.18, 1.44, 'ViT Branch', '#FFFFFF', C['amber'], fs=10.6, sub_fs=9.8,
         sub='ViT-S/16 patches (14×14)\npartially adapts: $D_{\\mathrm{pc}}\\approx$ 0.21–0.41')
 
-    box(0.75, 2.72, 3.45, 1.25, r'Cross-Attn  $\mathrm{C}\!\to\!\mathrm{V}$', '#FFFFFF', C['teal'], fs=8.0,
-        sub='Q = CNN, K/V = ViT')
-    box(5.8, 2.72, 3.45, 1.25, r'Cross-Attn  $\mathrm{V}\!\to\!\mathrm{C}$', '#FFFFFF', C['teal'], fs=8.0,
-        sub='Q = ViT, K/V = CNN')
+    box(0.55, 1.48, 4.80, 0.96, r'Cross-Attn  $\mathrm{C}\!\to\!\mathrm{V}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
+        sub='Q = CNN,  K/V = ViT')
+    box(6.65, 1.48, 4.80, 0.96, r'Cross-Attn  $\mathrm{V}\!\to\!\mathrm{C}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
+        sub='Q = ViT,  K/V = CNN')
 
-    box(1.9, 0.58, 4.1, 1.35, r'Fused Map  $\Phi_{\mathrm{fused}}$ (14×14)', '#D1FAE5', C['emerald'], fs=8.4,
+    box(0.95, 0.24, 5.85, 0.96, r'Fused Map  $\Phi_{\mathrm{fused}}$ (14×14)', '#D1FAE5', C['emerald'], fs=10.5, sub_fs=9.8,
         sub='2×Conv+GN $\\to$ $D_{\\mathrm{pc}} =$ 0.002–0.03')
-    box(6.7, 0.58, 2.85, 1.35, r'$\mathcal{L}_{\mathrm{equi}}^{\mathrm{channel}}$' + '\n+ GAP Head', '#EEF2FF', C['indigo'], fs=8.0)
+    box(7.55, 0.24, 3.65, 0.96, r'$\mathcal{L}_{\mathrm{equi}}^{\mathrm{channel}}$' + '\n+ GAP Head', '#EEF2FF', C['indigo'], fs=10.3)
 
-    arr(4.45, 8.55, 3.65, 7.22, C['sky'])
-    arr(5.55, 8.55, 6.35, 7.22, C['amber'])
-    arr(2.05, 5.42, 2.05, 4.05, C['sky'])
-    arr(7.95, 5.42, 7.95, 4.05, C['amber'])
-    arr(3.75, 5.42, 6.35, 4.05, C['slate'], lw=1.0, ls='--')
-    arr(6.25, 5.42, 3.65, 4.05, C['slate'], lw=1.0, ls='--')
-    arr(2.47, 2.72, 3.3, 2.00, C['teal'])
-    arr(7.52, 2.72, 4.6, 2.00, C['teal'])
-    arr(6.05, 1.25, 6.65, 1.25, C['indigo'], lw=1.6)
+    arr(5.30, 5.82, 4.35, 4.88, C['sky'])
+    arr(6.70, 5.82, 8.20, 4.88, C['amber'])
+    arr(2.40, 3.38, 2.40, 2.50, C['sky'])
+    arr(9.60, 3.38, 9.60, 2.50, C['amber'])
+    arr(4.40, 3.38, 7.60, 2.50, C['slate'], lw=1.1, ls='--')
+    arr(7.60, 3.38, 4.40, 2.50, C['slate'], lw=1.1, ls='--')
+    arr(2.95, 1.48, 3.35, 1.26, C['teal'])
+    arr(9.05, 1.48, 5.45, 1.26, C['teal'])
+    arr(6.86, 0.72, 7.49, 0.72, C['indigo'], lw=1.7)
 
-    # --- Panel B: 2x2 Tier 2 Stage Waterfall for Ours across all 4 datasets!
-    gs_r = gs[1].subgridspec(2, 2, hspace=0.40, wspace=0.22)
+    # --- Panel B: 2x2 Tier 2 Stage Waterfall for Parallel Hybrid across all 4 datasets
+    gs_r = gs[1].subgridspec(2, 2, hspace=0.54, wspace=0.18)
     st2 = st[(st['tier'] == 2) & (st['folder'].isin(['t2_eurosat', 't2_pcam', 't2_cifar100', 't2_pets'])) & (st['backbone'] == 'ours')].copy()
     st2['per_channel'] = pd.to_numeric(st2['per_channel'], errors='coerce')
 
@@ -688,40 +689,44 @@ def make_fig4():
         sub_ds = st2[(st2['dataset'] == ds) & (st2['frac'] == frac)]
         for arm in ['none', 'aug', 'equi', 'augequi']:
             sub_a = sub_ds[sub_ds['arm'] == arm]
-            # average across 7 D4 elements per seed, then mean/std across 3 seeds
             per_seed = sub_a.groupby(['seed', 'stage'])['per_channel'].mean().unstack()
             vals = [per_seed[s].mean() for s in stages]
             errs = [per_seed[s].std(ddof=1) for s in stages]
             err_lo = [min(e, 0.45 * v) for v, e in zip(vals, errs)]
-            lw = 2.2 if arm in ('equi', 'augequi') else 1.5
+            lw = 2.3 if arm in ('equi', 'augequi') else 1.6
             ls = '-' if arm in ('equi', 'augequi') else '--'
-            ax.errorbar(range(5), vals, yerr=[err_lo, errs], marker='o', ms=5.0, lw=lw, ls=ls,
-                        color=ARM_COLORS[arm], capsize=2, label=ARM_LABELS[arm])
+            ax.errorbar(range(5), vals, yerr=[err_lo, errs], marker='o', ms=5.4, lw=lw, ls=ls,
+                        color=ARM_COLORS[arm], capsize=2.2, label=ARM_LABELS[arm])
 
-        # Annotate drop ratio from cnn_branch to fused for augequi
         sub_ae = sub_ds[sub_ds['arm'] == 'augequi']
         c_val = sub_ae[sub_ae['stage'] == 'cnn_branch']['per_channel'].mean()
         f_val = sub_ae[sub_ae['stage'] == 'fused']['per_channel'].mean()
-        txt_x = 2.35 if ds == 'pcam' else 2.55
-        txt_y = 0.015 if ds == 'pcam' else max(f_val * 2.4, 0.025)
+        if ds == 'eurosat':
+            txt_x, txt_y = 2.05, 0.030
+        elif ds == 'pcam':
+            txt_x, txt_y = 1.95, 0.014
+        else:
+            txt_x, txt_y = 1.75, 0.008
         ax.annotate(f'{c_val/f_val:.0f}× drop\n({f_val:.4f})',
                     xy=(4, f_val), xytext=(txt_x, txt_y),
-                    arrowprops=dict(arrowstyle='->', color=C['indigo'], lw=1.0),
-                    fontsize=7.0, fontweight='bold', color=C['indigo'])
+                    arrowprops=dict(arrowstyle='->', color=C['indigo'], lw=1.1),
+                    fontsize=9.8, fontweight='bold', color=C['indigo'])
 
         ax.set_yscale('log')
-        ax.set_ylim(8e-4, 1.35)
+        ax.set_ylim(7e-4, 1.45)
         ax.set_xticks(range(5))
-        ax.set_xticklabels(st_labels, fontsize=7.5)
+        ax.set_xticklabels(st_labels, fontsize=9.8)
+        ax.tick_params(axis='y', labelsize=9.8)
         if idx % 2 == 0:
-            ax.set_ylabel(r'Stage $D_{\mathrm{pc}}^{D_4}$ (log, ↓ better)', fontsize=8.1)
-        ax.set_title(title, fontsize=8.8)
+            ax.set_ylabel(r'Stage $D_{\mathrm{pc}}^{D_4}$ (log)', fontsize=10.2)
+        ax.set_title(title, fontsize=10.4, fontweight='bold', pad=5)
         ax.grid(True, axis='y', linestyle='--')
         if idx == 0:
-            ax.legend(loc='lower left', fontsize=6.6, ncol=2, columnspacing=0.6, handlelength=1.6)
+            ax.legend(loc='lower left', fontsize=9.0, ncol=2, columnspacing=0.5, handlelength=1.3,
+                      borderpad=0.22, labelspacing=0.22)
 
-    fig.text(0.68, 0.96, 'B. Stage-by-Stage Equivariance Buffering Across All 4 Tier-2 Datasets',
-             ha='center', fontsize=10.5, fontweight='bold')
+    fig.text(0.50, 0.525, 'B. Stage-by-Stage Equivariance Buffering Across All 4 Tier-2 Datasets',
+             ha='center', fontsize=11.3, fontweight='bold')
     save_fig(fig, 'fig4_architecture_and_buffering_schematic')
 
 
@@ -806,18 +811,18 @@ def make_fig5():
 
 
 # ==============================================================================
-# FIGURE 6: Low-Data Modular Buffering Rescue & Misspecified Pareto Advantage
+# FIGURE 6: Low-Data Modular Buffering & Full-Data Misspecified Trade-off
 # ==============================================================================
 def make_fig6():
-    fig, axes = plt.subplots(1, 3, figsize=(14.6, 4.45), gridspec_kw={'width_ratios': [1.05, 1.05, 1.12]})
-    fig.subplots_adjust(wspace=0.28)
+    # 8.6 in wide -> 6.0/8.6 = 0.698x in JMLR, so >=10.0 pt here prints at >=7.0 pt!
+    fig = plt.figure(figsize=(8.6, 7.1))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.05, 1.0], hspace=0.64, wspace=0.22)
 
     bbs = ['resnet50', 'vit_s16', 'coatnet0', 'maxvit_t', 'ours']
 
-    # --- Panel A: Pets f=0.01 (n=37) collapse vs Ours buffering
-    for p_idx, (ds, label, n_tr) in enumerate([('pets', 'A. Pets ($f=0.01$, $n=37$)', 37),
-                                               ('cifar100', 'B. CIFAR-100 ($f=0.01$, $n=500$)', 500)]):
-        ax = axes[p_idx]
+    for p_idx, (ds, label) in enumerate([('pets', 'A. Pets ($f=0.01$, $n=37$)'),
+                                         ('cifar100', 'B. CIFAR-100 ($f=0.01$, $n=500$)')]):
+        ax = fig.add_subplot(gs[0, p_idx])
         sub_ds = t2[(t2['dataset'] == ds) & (t2['frac'] == 0.01)]
         arms = ['none', 'aug', 'equi', 'augequi']
         xs = np.arange(4)
@@ -827,45 +832,45 @@ def make_fig6():
             es = [mstd(s[s['arm'] == a], 'acc')[1] * 100 for a in arms]
             is_ours = (bb == 'ours')
             ax.errorbar(xs, ys, yerr=es, marker='o' if is_ours else 's',
-                        ms=8.0 if is_ours else 5.5,
-                        lw=2.8 if is_ours else 1.6,
+                        ms=7.8 if is_ours else 5.5,
+                        lw=2.8 if is_ours else 1.7,
                         ls='-' if is_ours else ('--' if bb == 'resnet50' else '-'),
                         color=BB_COLORS[bb], capsize=3,
                         zorder=6 if is_ours else 3, label=BB_LABELS[bb])
 
-        # Annotate Parallel Hybrid winner at augequi
         s_o = sub_ds[(sub_ds['backbone'] == 'ours') & (sub_ds['arm'] == 'augequi')]
         yo = mstd(s_o, 'acc')[0] * 100
         dpc_o = mstd(s_o, 'Dpc_d4')[0]
         ax.annotate(f'Parallel Hybrid: {yo:.1f}%\n($D_{{\\mathrm{{pc}}}}={dpc_o:.3f}$)',
-                    xy=(3, yo), xytext=(1.68 if ds == 'pets' else 1.48, yo + (14.5 if ds == 'pets' else 15.5)),
+                    xy=(3, yo), xytext=(1.35 if ds == 'pets' else 1.25, yo + (15.5 if ds == 'pets' else 16.0)),
                     arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.3),
-                    fontsize=7.3, fontweight='bold', color='#065F46',
-                    bbox=dict(boxstyle='round,pad=0.24', fc='#ECFDF5', ec=C['emerald'], lw=0.9))
+                    fontsize=9.8, fontweight='bold', color='#065F46',
+                    bbox=dict(boxstyle='round,pad=0.22', fc='#ECFDF5', ec=C['emerald'], lw=0.9))
         if ds == 'pets':
-            ax.annotate('Monolithic\ncollapse\n(11–28%)',
-                        xy=(3, 15.1), xytext=(0.45, 11.5),
+            ax.annotate('ViT / CoAtNet /\nMaxViT drop\n(11–28%)',
+                        xy=(3, 15.1), xytext=(0.15, 10.0),
                         arrowprops=dict(arrowstyle='->', color=C['coral'], lw=1.1),
-                        fontsize=7.5, fontweight='bold', color=C['coral'])
+                        fontsize=9.6, fontweight='bold', color=C['coral'])
         ax.set_xticks(xs)
-        ax.set_xticklabels(['None', 'Aug', 'Equi\n(chan)', 'Aug+Equi\n(chan)'], fontsize=8.2)
-        ax.set_ylabel('Test Accuracy (%, ↑ higher is better)')
-        ax.set_title(label)
+        ax.set_xticklabels(['None', 'Aug', 'Equi\n(chan)', 'Aug+Equi\n(chan)'], fontsize=10.0)
+        ax.tick_params(axis='y', labelsize=10.0)
+        if p_idx == 0:
+            ax.set_ylabel('Test Accuracy (%, ↑ better)', fontsize=10.5)
+        ax.set_title(label, fontsize=11.2, fontweight='bold')
         ax.set_ylim(5, 76 if ds == 'pets' else 68)
         ax.grid(True, linestyle='--')
 
-    # Shared clean horizontal legend below Panels A & B (and color key for Panel C!)
     bb_handles = [
         Line2D([0], [0], color=BB_COLORS[b], marker='o' if b == 'ours' else 's',
-               lw=2.6 if b == 'ours' else 1.7, ls='--' if b == 'resnet50' else '-',
+               lw=2.6 if b == 'ours' else 1.8, ls='--' if b == 'resnet50' else '-',
                ms=6.5 if b == 'ours' else 5.5, label=BB_LABELS[b])
         for b in bbs
     ]
-    fig.legend(handles=bb_handles, loc='lower center', bbox_to_anchor=(0.36, -0.09),
-               ncol=5, fontsize=7.8, columnspacing=1.1)
+    fig.legend(handles=bb_handles, loc='center', bbox_to_anchor=(0.50, 0.478),
+               ncol=5, fontsize=9.6, columnspacing=0.85, handlelength=1.6)
 
-    # --- Panel C: Misspecified Symmetry at Full Data (f=1.0, CIFAR-100 & Pets)
-    ax = axes[2]
+    # --- Panel C: Misspecified Symmetry at Full Data (f=1.0, CIFAR-100)
+    ax = fig.add_subplot(gs[1, :])
     sub_c100 = t2[(t2['dataset'] == 'cifar100') & (t2['frac'] == 1.0)]
     for bb in ['vit_s16', 'coatnet0', 'maxvit_t', 'ours']:
         s = sub_c100[sub_c100['backbone'] == bb]
@@ -873,35 +878,36 @@ def make_fig6():
         for arm in ['none', 'aug', 'equi', 'augequi']:
             pts[arm] = (mstd(s[s['arm'] == arm], 'Dpc_d4')[0], mstd(s[s['arm'] == arm], 'acc')[0] * 100)
         ax.annotate('', xy=pts['equi'], xytext=pts['aug'],
-                    arrowprops=dict(arrowstyle='->', color=BB_COLORS[bb], lw=1.8, alpha=0.85), zorder=3)
-        for arm, mk, sz in [('none', 'x', 50), ('aug', 's', 56), ('equi', 'o', 76), ('augequi', '^', 56)]:
+                    arrowprops=dict(arrowstyle='->', color=BB_COLORS[bb], lw=2.0, alpha=0.88), zorder=3)
+        for arm, mk, sz in [('none', 'x', 58), ('aug', 's', 62), ('equi', 'o', 84), ('augequi', '^', 64)]:
             ax.scatter(*pts[arm], color=BB_COLORS[bb], marker=mk, s=sz,
                        edgecolor='#FFFFFF' if mk != 'x' else None, lw=0.7, zorder=5)
 
-    ax.annotate('Equi beats Aug by\n+2.7 to +3.3 pp\nwith 2–3× lower $D_{\\mathrm{pc}}$!',
-                xy=(0.150, 87.50), xytext=(0.029, 87.75), va='center',
-                arrowprops=dict(arrowstyle='->', color='#065F46', lw=1.2),
-                fontsize=7.5, fontweight='bold', color='#065F46',
+    ax.annotate('Equi beats Aug by +2.7 to +3.3 pp\nwith ~2× lower $D_{\\mathrm{pc}}$\n(ResNet-50: +6.9 pp below axis)',
+                xy=(0.150, 87.50), xytext=(0.028, 87.35), va='center',
+                arrowprops=dict(arrowstyle='->', color='#065F46', lw=1.3),
+                fontsize=9.8, fontweight='bold', color='#065F46',
                 bbox=dict(boxstyle='round,pad=0.25', fc='#ECFDF5', ec=C['emerald'], lw=0.9))
 
     ax.set_xscale('log')
     ax.set_xlim(0.025, 0.95)
     ax.set_xticks([0.03, 0.05, 0.1, 0.2, 0.4, 0.8])
-    ax.set_xticklabels(['0.03', '0.05', '0.1', '0.2', '0.4', '0.8'])
+    ax.set_xticklabels(['0.03', '0.05', '0.1', '0.2', '0.4', '0.8'], fontsize=10.0)
+    ax.tick_params(axis='y', labelsize=10.0)
     ax.xaxis.set_minor_formatter(plt.NullFormatter())
-    ax.set_ylim(81.5, 89.2)
-    ax.set_xlabel(r'Per-Channel $D_4$ Defect $D_{\mathrm{pc}}^{D_4}$ (log, ↓ lower is better)')
-    ax.set_ylabel('Upright CIFAR-100 Accuracy (%, ↑ higher is better)')
-    ax.set_title('C. Misspecified $D_4$ ($f=1.0$): Equi Dominates Aug')
+    ax.set_ylim(80.6, 89.2)
+    ax.set_xlabel(r'Per-Channel $D_4$ Defect $D_{\mathrm{pc}}^{D_4}$ (log, ↓ better)', fontsize=10.5)
+    ax.set_ylabel('Upright C100 Acc (%, ↑)', fontsize=10.5)
+    ax.set_title('C. Misspecified $D_4$ ($f=1.0$): Clean-View Equi Beats Aug on Every Backbone', fontsize=11.2, fontweight='bold')
     ax.grid(True, linestyle='--')
 
     handles = [
-        Line2D([0], [0], marker='x', color=C['navy'], lw=0, ms=6.5, label='None'),
-        Line2D([0], [0], marker='s', color='w', markerfacecolor=C['navy'], ms=6.0, label='Aug'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['navy'], ms=6.8, label='Equi (chan)'),
-        Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=6.5, label='Aug+Equi'),
+        Line2D([0], [0], marker='x', color=C['navy'], lw=0, ms=7.0, label='None'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=C['navy'], ms=6.5, label='Aug'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['navy'], ms=7.2, label='Equi (chan)'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=7.0, label='Aug+Equi'),
     ]
-    ax.legend(handles=handles, loc='lower right', fontsize=7.4)
+    ax.legend(handles=handles, loc='lower right', fontsize=9.6, ncol=4, columnspacing=0.75, handletextpad=0.3)
 
     save_fig(fig, 'fig6_tier2_buffering_and_collapse')
 
@@ -1118,11 +1124,12 @@ def make_fig8():
 # FIGURE 9: Causal Controls — Buffering Ablation, True-Symmetry Control, λ Sweep
 # ==============================================================================
 def make_fig9():
-    fig = plt.figure(figsize=(15.4, 4.7))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.18, 1.12, 1.05], wspace=0.28)
+    # 8.6 in wide -> 6.0/8.6 = 0.698x in JMLR, so >=10.0 pt here prints at >=7.0 pt!
+    fig = plt.figure(figsize=(8.6, 7.1))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.12, 1.0], hspace=0.40, wspace=0.25)
 
-    # --- Panel A: Causal Buffering Test (t2_phi_both vs t2_le3_ours vs fused lam=1)
-    ax = fig.add_subplot(gs[0])
+    # --- Panel A: Causal Attachment Test (t2_phi_both vs t2_le3_ours vs fused lam=1)
+    ax = fig.add_subplot(gs[0, 0])
     pb = df[df['folder'] == 't2_phi_both']
     l3 = df[df['folder'] == 't2_le3_ours']
     st_all = st[st['folder'].isin(['t2_pets', 't2_cifar100', 't2_le3_ours', 't2_phi_both'])].copy()
@@ -1136,12 +1143,12 @@ def make_fig9():
 
     groups = [
         ('Pets\nEqui',     'pets',     'equi'),
-        ('Pets\nAug+Equi', 'pets',     'augequi'),
+        ('Pets\nAE',       'pets',     'augequi'),
         ('C100\nEqui',     'cifar100', 'equi'),
-        ('C100\nAug+Equi', 'cifar100', 'augequi'),
+        ('C100\nAE',       'cifar100', 'augequi'),
     ]
     x = np.array([0.0, 1.0, 2.25, 3.25])
-    w = 0.25
+    w = 0.26
     cfgs = [
         (r'Fused ($\lambda=1$)',          C['emerald'], lambda ds, arm: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']==arm)]),
         (r'Fused ($\lambda=3$, matched)', C['sky'],     lambda ds, arm: l3[(l3['dataset']==ds)&(l3['arm']==arm)]),
@@ -1155,88 +1162,89 @@ def make_fig9():
             means.append(m * 100); stds.append(s * 100)
             cnn_d.append(get_cnn_br(sub))
         xpos = x + (k - 1) * w
-        ax.bar(xpos, means, width=w*0.88, yerr=stds, color=col, capsize=2.2,
+        ax.bar(xpos, means, width=w*0.88, yerr=stds, color=col, capsize=2.4,
                edgecolor='#FFFFFF', lw=0.6, label=lab, zorder=3)
         for i in range(len(groups)):
-            if k == 2:  # annotate cnn_branch Dpc drop right above red bar
-                ax.text(xpos[i], means[i] + stds[i] + 1.4, f'CNN\n{cnn_d[i]:.2f}',
-                        ha='center', va='bottom', fontsize=6.6, fontweight='bold', color='#991B1B')
+            if k == 2:
+                ax.text(xpos[i], means[i] + stds[i] + 1.8, f'{cnn_d[i]:.2f}',
+                        ha='center', va='bottom', fontsize=9.6, fontweight='bold', color='#991B1B')
             elif k == 1:
-                ax.text(xpos[i], means[i] + stds[i] + 1.2, f'{cnn_d[i]:.2f}',
-                        ha='center', va='bottom', fontsize=6.4, color='#0369A1', fontweight='bold')
+                y_off = 5.2 if i == 1 else 1.8
+                ax.text(xpos[i] + (0.04 if i == 1 else 0.0), means[i] + stds[i] + y_off, f'{cnn_d[i]:.2f}',
+                        ha='center', va='bottom', fontsize=9.6, color='#0369A1', fontweight='bold')
 
-    # Reference dashed baselines for None (Pets 62.1%, C100 56.4%)
     pets_none = mstd(t2[(t2['dataset']=='pets')&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']=='none')], 'acc')[0]*100
     c100_none = mstd(t2[(t2['dataset']=='cifar100')&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']=='none')], 'acc')[0]*100
-    ax.plot([-0.42, 1.42], [pets_none, pets_none], color=C['slate'], ls='--', lw=1.3, zorder=4)
-    ax.plot([1.83, 3.67], [c100_none, c100_none], color=C['slate'], ls='--', lw=1.3, zorder=4)
-    ax.text(0.5, pets_none + 1.1, f'None ({pets_none:.1f}%)', ha='center', va='bottom', fontsize=7.0, fontweight='bold', color=C['slate'])
-    ax.text(2.75, c100_none + 1.1, f'None ({c100_none:.1f}%)', ha='center', va='bottom', fontsize=7.0, fontweight='bold', color=C['slate'])
+    ax.plot([-0.42, 1.42], [pets_none, pets_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
+    ax.plot([1.83, 3.67], [c100_none, c100_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
+    ax.text(0.5, pets_none + 1.6, f'None ({pets_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
+    ax.text(2.75, c100_none + 1.6, f'None ({c100_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
     ax.axvline(1.625, color='#CBD5E1', ls=':', lw=1.1)
 
     ax.set_xticks(x)
-    ax.set_xticklabels([g[0] for g in groups], fontsize=7.9, fontweight='bold')
-    ax.set_ylim(0, 74)
-    ax.set_ylabel('Parallel Hybrid Test Accuracy (%, ↑ better)')
-    ax.set_title('A. Causal Buffering ($f=0.01$): Numbers = CNN-Branch $D_{\\mathrm{pc}}$', fontsize=9.4)
+    ax.set_xticklabels([g[0] for g in groups], fontsize=9.8, fontweight='bold')
+    ax.tick_params(axis='y', labelsize=9.8)
+    ax.set_ylim(0, 93)
+    ax.set_ylabel('Parallel Hybrid Acc (%, ↑)', fontsize=10.2)
+    ax.set_title('A. Attachment Test (Numbers: CNN $D_{\\mathrm{pc}}$)', fontsize=10.8, fontweight='bold')
     ax.grid(True, axis='y', linestyle='--')
-    ax.legend(loc='upper right', fontsize=6.9, ncol=1)
+    ax.legend(loc='upper center', fontsize=8.8, ncol=2, columnspacing=0.6, handlelength=1.3,
+              borderpad=0.25, labelspacing=0.22)
 
     # --- Panel B: True Symmetry (hflip) vs Misspecified Symmetry (D4) Control (t2_flip, f=0.01)
-    ax = fig.add_subplot(gs[1])
+    ax = fig.add_subplot(gs[0, 1])
     t2f = df[df['folder'] == 't2_flip']
     bbs_f = ['ours', 'coatnet0', 'vit_s16']
-    bb_short = {'ours': 'Par.\nHybrid', 'coatnet0': 'CoAtNet', 'vit_s16': 'ViT-S'}
+    bb_short = {'ours': 'Par.\nHyb.', 'coatnet0': 'CoAt-\nNet', 'vit_s16': 'ViT-S'}
     x_pos = np.array([0.0, 1.0, 2.0, 3.3, 4.3, 5.3])
-    w = 0.26
+    w = 0.27
 
     series_b = [
-        ('None (baseline)',         C['slate'],   lambda ds, bb: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']==bb)&(t2['arm']=='none')]),
-        ('True Sym: hflip AE',      C['emerald'], lambda ds, bb: t2f[(t2f['dataset']==ds)&(t2f['backbone']==bb)&(t2f['arm']=='augequi')]),
-        ('False Sym: $D_4$ AE',     C['coral'],   lambda ds, bb: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']==bb)&(t2['arm']=='augequi')]),
+        ('None',              C['slate'],   lambda ds, bb: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']==bb)&(t2['arm']=='none')]),
+        ('True: hflip AE',    C['emerald'], lambda ds, bb: t2f[(t2f['dataset']==ds)&(t2f['backbone']==bb)&(t2f['arm']=='augequi')]),
+        ('False: $D_4$ AE',   C['coral'],   lambda ds, bb: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']==bb)&(t2['arm']=='augequi')]),
     ]
-    none_b, fl_b, d4_b = [], [], []
+    fl_b = []
     for k, (lab, col, fn) in enumerate(series_b):
         means, stds = [], []
         for ds in ['pets', 'cifar100']:
             for bb in bbs_f:
                 m, s = mstd(fn(ds, bb), 'acc')
                 means.append(m * 100); stds.append(s * 100)
-        if k == 0: none_b = means
-        elif k == 1: fl_b = means
-        else: d4_b = means
-        ax.bar(x_pos + (k - 1)*w, means, width=w*0.88, yerr=stds, color=col, capsize=2.0,
+        if k == 1:
+            fl_b = means
+        ax.bar(x_pos + (k - 1)*w, means, width=w*0.88, yerr=stds, color=col, capsize=2.2,
                edgecolor='#FFFFFF', lw=0.6, label=lab, zorder=3)
 
     ax.axvline(2.65, color='#94A3B8', ls='--', lw=1.1)
-    ax.text(1.0, 77.2, 'Pets ($f=0.01$, $n=37$)', ha='center', fontsize=8.0, fontweight='bold', color=C['navy'])
-    ax.text(4.3, 77.2, 'CIFAR-100 ($f=0.01$, $n=500$)', ha='center', fontsize=8.0, fontweight='bold', color=C['navy'])
+    ax.text(1.0, 74.0, 'Pets ($n=37$)', ha='center', fontsize=9.8, fontweight='bold', color=C['navy'])
+    ax.text(4.3, 74.0, 'C100 ($n=500$)', ha='center', fontsize=9.8, fontweight='bold', color=C['navy'])
 
-    # Highlight Hybrid holding/gaining on true hflip while CoAtNet/ViT still drop!
-    ax.text(x_pos[0], fl_b[0] + 4.4, '+0.1 pp', ha='center', fontsize=7.0, fontweight='bold', color='#065F46')
-    ax.text(x_pos[3] + 0.05, fl_b[3] + 2.6, '+1.6 pp', ha='center', fontsize=7.0, fontweight='bold', color='#065F46')
-    ax.annotate('Monolithic drop\neven on true flip!',
-                xy=(x_pos[1], fl_b[1] + 2.5), xytext=(x_pos[1] + 0.55, 55.5),
-                ha='center', fontsize=6.8, fontweight='bold', color='#991B1B',
-                arrowprops=dict(arrowstyle='->', color=C['coral'], lw=1.0),
-                bbox=dict(boxstyle='round,pad=0.18', fc='#FEF2F2', ec='#FCA5A5', lw=0.7))
+    ax.text(x_pos[0], fl_b[0] + 4.2, '+0.1', ha='center', fontsize=9.6, fontweight='bold', color='#065F46')
+    ax.text(x_pos[3] + 0.05, fl_b[3] + 2.6, '+1.6', ha='center', fontsize=9.6, fontweight='bold', color='#065F46')
+    ax.annotate('Drops even\non true flip!',
+                xy=(x_pos[1], fl_b[1] + 2.5), xytext=(x_pos[1] + 0.65, 53.0),
+                ha='center', fontsize=9.4, fontweight='bold', color='#991B1B',
+                arrowprops=dict(arrowstyle='->', color=C['coral'], lw=1.1),
+                bbox=dict(boxstyle='round,pad=0.18', fc='#FEF2F2', ec='#FCA5A5', lw=0.8))
 
     ax.set_xticks(x_pos)
-    ax.set_xticklabels([bb_short[b] for b in bbs_f] * 2, fontsize=7.4, fontweight='bold')
-    ax.set_ylim(0, 82.0)
-    ax.set_ylabel('Test Accuracy (%, ↑ higher is better)')
-    ax.set_title('B. True (hflip) vs. False ($D_4$) Symmetry ($f=0.01$)', fontsize=9.4)
+    ax.set_xticklabels([bb_short[b] for b in bbs_f] * 2, fontsize=9.4, fontweight='bold')
+    ax.tick_params(axis='y', labelsize=9.8)
+    ax.set_ylim(0, 96.0)
+    ax.set_ylabel('Test Accuracy (%, ↑)', fontsize=10.2)
+    ax.set_title('B. True (hflip) vs. False ($D_4$) ($f=0.01$)', fontsize=10.8, fontweight='bold')
     ax.grid(True, axis='y', linestyle='--')
-    ax.legend(loc='upper right', bbox_to_anchor=(1.0, 0.91), fontsize=6.6)
+    ax.legend(loc='upper center', fontsize=8.8, ncol=3, columnspacing=0.55, handlelength=1.2,
+              handletextpad=0.35, borderpad=0.25)
 
-    # --- Panel C: Lambda Sensitivity Sweep (f=0.01, equi arm: True D4 PCam top, False D4 Pets/C100 bottom)
-    gs_c = gs[2].subgridspec(2, 1, height_ratios=[0.78, 1.22], hspace=0.22)
-    ax_top = fig.add_subplot(gs_c[0])
-    ax_bot = fig.add_subplot(gs_c[1], sharex=ax_top)
+    # --- Panel C1 & C2: Lambda Sensitivity Sweep (f=0.01, equi arm) side-by-side!
+    ax_c1 = fig.add_subplot(gs[1, 0])
+    ax_c2 = fig.add_subplot(gs[1, 1])
 
     lams = [0.0, 0.1, 0.3, 1.0, 3.0]
     x_l = np.arange(len(lams))
-    l_labels = ['0\n(None)', '0.1', '0.3', '1.0', '3.0']
+    l_labels = ['0', '0.1', '0.3', '1.0', '3.0*']
 
     def get_lam_df(ds, bb, lam):
         if lam == 0.0:
@@ -1249,8 +1257,8 @@ def make_fig9():
             return t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']==bb)&(t2['arm']=='equi')]
         return df[(df['folder']=='t2_le3_ours')&(df['dataset']==ds)&(df['backbone']==bb)&(df['arm']=='equi')]
 
-    # Top mini-panel: PCam f=0.01 (True D4)
-    ax_top.axhline(0, color=C['slate'], ls=':', lw=1.0)
+    # C1: True D4 PCam (f=0.01)
+    ax_c1.axhline(0, color=C['slate'], ls=':', lw=1.1)
     for bb in ['ours', 'coatnet0', 'vit_s16']:
         base = mstd(get_lam_df('pcam', bb, 0.0), 'acc')[0] * 100
         xs_v, ys_v, es_v = [], [], []
@@ -1259,19 +1267,23 @@ def make_fig9():
             if len(sub) == 0: continue
             m, s = mstd(sub, 'acc')
             xs_v.append(idx); ys_v.append(m*100 - base); es_v.append(s*100)
-        ax_top.errorbar(xs_v, ys_v, yerr=es_v, marker='o' if bb=='ours' else 's',
-                        ms=5.0, lw=2.1 if bb=='ours' else 1.6, color=BB_COLORS[bb],
-                        capsize=2.0, label=BB_LABELS[bb])
-    ax_top.set_ylim(-1.6, 4.3)
-    ax_top.set_ylabel(r'$\Delta$Acc (pp)', fontsize=8.1)
-    ax_top.set_title(r'C. $\lambda_e$ Sweep ($f=0.01$, Equi): Top=PCam, Bot=Pets/C100', fontsize=9.2)
-    ax_top.text(3.85, 3.6, 'True $D_4$ (PCam)', ha='right', va='top', fontsize=7.2, fontweight='bold', color='#065F46')
-    ax_top.grid(True, linestyle='--')
-    plt.setp(ax_top.get_xticklabels(), visible=False)
+        ax_c1.errorbar(xs_v, ys_v, yerr=es_v, marker='o' if bb=='ours' else 's',
+                       ms=6.0, lw=2.3 if bb=='ours' else 1.8, color=BB_COLORS[bb],
+                       capsize=2.4, label=BB_LABELS[bb])
+    ax_c1.set_xticks(x_l[:4])
+    ax_c1.set_xticklabels(l_labels[:4], fontsize=10.0, fontweight='bold')
+    ax_c1.tick_params(axis='y', labelsize=9.8)
+    ax_c1.set_xlim(-0.25, 3.25)
+    ax_c1.set_ylim(-1.6, 4.4)
+    ax_c1.set_xlabel(r'Equivariance Weight $\lambda_e$ (Equi)', fontsize=10.2)
+    ax_c1.set_ylabel(r'$\Delta$Acc vs. None (pp, ↑)', fontsize=10.2)
+    ax_c1.set_title(r'C1. $\lambda_e$ Sweep: True $D_4$ (PCam)', fontsize=10.8, fontweight='bold')
+    ax_c1.grid(True, linestyle='--')
+    ax_c1.legend(loc='upper right', fontsize=9.4, borderpad=0.25, labelspacing=0.22)
 
-    # Bottom mini-panel: Pets (solid) & CIFAR-100 (dashed) f=0.01 (False D4)
-    ax_bot.axhline(0, color=C['slate'], ls=':', lw=1.0)
-    for ds, ls, mk_scale in [('pets', '-', 1.0), ('cifar100', '--', 0.85)]:
+    # C2: Misspecified D4 Pets (solid) & CIFAR-100 (dashed)
+    ax_c2.axhline(0, color=C['slate'], ls=':', lw=1.1)
+    for ds, ls, mk_scale in [('pets', '-', 1.0), ('cifar100', '--', 0.88)]:
         for bb in ['ours', 'coatnet0', 'vit_s16']:
             base = mstd(get_lam_df(ds, bb, 0.0), 'acc')[0] * 100
             xs_v, ys_v = [], []
@@ -1279,25 +1291,27 @@ def make_fig9():
                 sub = get_lam_df(ds, bb, lam)
                 if len(sub) == 0: continue
                 xs_v.append(idx); ys_v.append(mstd(sub, 'acc')[0]*100 - base)
-            ax_bot.plot(xs_v, ys_v, marker='o' if bb=='ours' else 's',
-                        ms=5.2*mk_scale, lw=2.3 if (bb=='ours' and ds=='pets') else (1.8 if bb=='ours' else 1.4),
-                        ls=ls, color=BB_COLORS[bb], alpha=0.95 if ds=='pets' else 0.72)
+            ax_c2.plot(xs_v, ys_v, marker='o' if bb=='ours' else 's',
+                       ms=5.8*mk_scale, lw=2.4 if (bb=='ours' and ds=='pets') else (1.9 if bb=='ours' else 1.6),
+                       ls=ls, color=BB_COLORS[bb], alpha=0.95 if ds=='pets' else 0.74)
 
-    ax_bot.annotate('Hybrid recovers at $\\lambda=0.1$\n(−6.2 pp Pets, −4.8 pp C100)',
-                    xy=(1, -6.18), xytext=(1.58, 1.8),
-                    fontsize=6.5, fontweight='bold', color='#065F46',
-                    arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.0),
-                    bbox=dict(boxstyle='round,pad=0.15', fc='#ECFDF5', ec=C['emerald'], lw=0.7))
-    ax_bot.text(3.95, -39.0, 'Solid=Pets, Dashed=C100', ha='right', va='bottom', fontsize=6.7, color='#475569')
+    ax_c2.annotate('Hybrid recovers at $\\lambda=0.1$\n(−6.2 pp Pets, −4.8 C100)',
+                   xy=(1, -6.18), xytext=(1.15, 2.5),
+                   fontsize=9.2, fontweight='bold', color='#065F46',
+                   arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.1),
+                   bbox=dict(boxstyle='round,pad=0.18', fc='#ECFDF5', ec=C['emerald'], lw=0.8))
+    ax_c2.text(4.10, -40.5, 'Solid=Pets, Dash=C100 (*Hybrid only)', ha='right', va='bottom',
+               fontsize=9.2, color='#475569')
 
-    ax_bot.set_xticks(x_l)
-    ax_bot.set_xticklabels(l_labels, fontsize=7.8, fontweight='bold')
-    ax_bot.set_xlim(-0.2, 4.2)
-    ax_bot.set_ylim(-41, 8.8)
-    ax_bot.set_xlabel(r'Equivariance Weight $\lambda_e$ (Equi Arm)')
-    ax_bot.set_ylabel(r'$\Delta$Acc vs. None (pp, ↑ better)', fontsize=8.1)
-    ax_bot.grid(True, linestyle='--')
-    ax_top.legend(loc='lower right', fontsize=6.4, ncol=3, columnspacing=0.5, handlelength=1.4)
+    ax_c2.set_xticks(x_l)
+    ax_c2.set_xticklabels(l_labels, fontsize=10.0, fontweight='bold')
+    ax_c2.tick_params(axis='y', labelsize=9.8)
+    ax_c2.set_xlim(-0.22, 4.22)
+    ax_c2.set_ylim(-42, 10.5)
+    ax_c2.set_xlabel(r'Equivariance Weight $\lambda_e$ (Equi)', fontsize=10.2)
+    ax_c2.set_ylabel(r'$\Delta$Acc vs. None (pp, ↑)', fontsize=10.2)
+    ax_c2.set_title(r'C2. $\lambda_e$ Sweep: False $D_4$ (Pets, C100)', fontsize=10.8, fontweight='bold')
+    ax_c2.grid(True, linestyle='--')
 
     save_fig(fig, 'fig9_causal_controls')
 
