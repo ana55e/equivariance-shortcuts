@@ -178,7 +178,8 @@ def make_fig1():
         ratio = dt / max(dn, 1e-6)
         if ratio > 2.2:
             mid = np.sqrt(dn * dt)
-            ax.text(mid, i - 0.30, f'{ratio:.0f}× gap', ha='center', va='bottom',
+            gap_str = f'{ratio:.1f}× gap' if ratio < 3.5 else f'{ratio:.0f}× gap'
+            ax.text(mid, i - 0.30, gap_str, ha='center', va='bottom',
                     fontsize=9.8, fontweight='bold', color=C['coral'])
         elif is_chan:
             ax.text(max(dn, dt) * 1.24, i, f'{dt:.3f} (≈1×)', ha='left', va='center',
@@ -294,10 +295,12 @@ def make_fig1():
         Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=6.8, label='ViT'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['slate'], ms=6.8, label='None'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['sky'], ms=6.8, label='Aug'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['coral'], ms=6.8, label='Split AE'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['violet'], ms=6.8, label='SER AE'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C['emerald'], ms=6.8, label='Ch AE'),
     ]
-    ax.legend(handles=handles, loc='lower left', ncol=2, fontsize=9.0, columnspacing=0.6,
-              handletextpad=0.3, borderpad=0.25, labelspacing=0.22)
+    ax.legend(handles=handles, loc='lower left', ncol=2, fontsize=8.6, columnspacing=0.55,
+              handletextpad=0.3, borderpad=0.22, labelspacing=0.18)
 
     save_fig(fig, 'fig1_reward_hacking_taxonomy')
 
@@ -606,7 +609,7 @@ def make_fig4():
     # --- Panel A: Clean Vector Schematic of Parallel Bidirectional Cross-Attention Hybrid
     ax = fig.add_subplot(gs[0])
     ax.set_xlim(0, 12)
-    ax.set_ylim(0, 6.75)
+    ax.set_ylim(0, 7.05)
     ax.axis('off')
     ax.set_facecolor('#FFFFFF')
     ax.set_title('A. Parallel Hybrid & One-Sided Modular Buffering', fontsize=11.5, fontweight='bold', pad=4)
@@ -631,42 +634,42 @@ def make_fig4():
         ax.add_patch(a)
 
     # Pretrained zone & New bridge zone shading
-    ax.add_patch(FancyBboxPatch((0.15, 3.22), 11.7, 2.20, boxstyle='round,pad=0.08,rounding_size=0.26',
+    ax.add_patch(FancyBboxPatch((0.15, 3.55), 11.7, 2.15, boxstyle='round,pad=0.08,rounding_size=0.26',
                                 facecolor='#F1F5F9', edgecolor='#CBD5E1', ls='--', lw=1.0, zorder=0))
-    ax.text(0.32, 5.20, r'Pretrained Branches ($\eta_{\mathrm{pre}} = 5\times 10^{-5}$)',
-            fontsize=9.6, fontweight='bold', color='#475569', zorder=5,
-            bbox=dict(boxstyle='round,pad=0.10', fc='#F1F5F9', ec='none'))
+    ax.text(0.28, 5.48, r'Pretrained Branches ($\eta_{\mathrm{pre}}=5\times 10^{-5}$)',
+            fontsize=9.1, fontweight='bold', color='#475569', ha='left', zorder=5,
+            bbox=dict(boxstyle='round,pad=0.08', fc='#F1F5F9', ec='none'))
 
-    ax.add_patch(FancyBboxPatch((0.15, 0.12), 11.7, 2.86, boxstyle='round,pad=0.08,rounding_size=0.26',
+    ax.add_patch(FancyBboxPatch((0.15, 0.10), 11.7, 3.10, boxstyle='round,pad=0.08,rounding_size=0.26',
                                 facecolor='#ECFDF5', edgecolor='#6EE7B7', ls='--', lw=1.1, zorder=0))
-    ax.text(6.0, 2.80, r'Equivariance Buffer ($\eta_{\mathrm{new}} = 10\,\eta_{\mathrm{pre}}$)',
-            fontsize=9.6, fontweight='bold', color='#065F46', ha='center', zorder=5,
-            bbox=dict(boxstyle='round,pad=0.10', fc='#ECFDF5', ec='none'))
+    ax.text(1.12, 2.92, r'Equivariance Buffer ($\eta_{\mathrm{new}}=10\eta_{\mathrm{pre}}$)',
+            fontsize=9.0, fontweight='bold', color='#065F46', ha='left', zorder=5,
+            bbox=dict(boxstyle='round,pad=0.08', fc='#ECFDF5', ec='none'))
 
-    box(3.8, 5.82, 4.4, 0.72, 'Input Pair  $(x,\\; g\\cdot x)$', '#EFF6FF', C['sky'], fs=10.6)
-    box(0.42, 3.38, 5.18, 1.44, 'CNN Branch', '#FFFFFF', C['sky'], fs=10.6, sub_fs=9.8,
+    box(3.8, 6.12, 4.4, 0.70, 'Input Pair  $(x,\\; g\\cdot x)$', '#EFF6FF', C['sky'], fs=10.6)
+    box(0.42, 3.72, 5.18, 1.40, 'CNN Branch', '#FFFFFF', C['sky'], fs=10.6, sub_fs=9.8,
         sub='ResNet-50 L3 (14×14)\nstays anchored: $D_{\\mathrm{pc}}\\approx$ 0.65–0.76')
-    box(6.40, 3.38, 5.18, 1.44, 'ViT Branch', '#FFFFFF', C['amber'], fs=10.6, sub_fs=9.8,
+    box(6.40, 3.72, 5.18, 1.40, 'ViT Branch', '#FFFFFF', C['amber'], fs=10.6, sub_fs=9.8,
         sub='ViT-S/16 patches (14×14)\npartially adapts: $D_{\\mathrm{pc}}\\approx$ 0.21–0.41')
 
-    box(0.55, 1.48, 4.80, 0.96, r'Cross-Attn  $\mathrm{C}\!\to\!\mathrm{V}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
+    box(0.55, 1.62, 4.80, 0.90, r'Cross-Attn  $\mathrm{C}\!\to\!\mathrm{V}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
         sub='Q = CNN,  K/V = ViT')
-    box(6.65, 1.48, 4.80, 0.96, r'Cross-Attn  $\mathrm{V}\!\to\!\mathrm{C}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
+    box(6.65, 1.62, 4.80, 0.90, r'Cross-Attn  $\mathrm{V}\!\to\!\mathrm{C}$', '#FFFFFF', C['teal'], fs=10.4, sub_fs=9.8,
         sub='Q = ViT,  K/V = CNN')
 
-    box(0.95, 0.24, 5.85, 0.96, r'Fused Map  $\Phi_{\mathrm{fused}}$ (14×14)', '#D1FAE5', C['emerald'], fs=10.5, sub_fs=9.8,
+    box(0.95, 0.22, 5.85, 0.92, r'Fused Map  $\Phi_{\mathrm{fused}}$ (14×14)', '#D1FAE5', C['emerald'], fs=10.5, sub_fs=9.8,
         sub='2×Conv+GN $\\to$ $D_{\\mathrm{pc}} =$ 0.002–0.03')
-    box(7.55, 0.24, 3.65, 0.96, r'$\mathcal{L}_{\mathrm{equi}}^{\mathrm{channel}}$' + '\n+ GAP Head', '#EEF2FF', C['indigo'], fs=10.3)
+    box(7.55, 0.22, 3.65, 0.92, r'$\mathcal{L}_{\mathrm{equi}}^{\mathrm{channel}}$' + '\n+ GAP Head', '#EEF2FF', C['indigo'], fs=10.3)
 
-    arr(5.30, 5.82, 4.35, 4.88, C['sky'])
-    arr(6.70, 5.82, 8.20, 4.88, C['amber'])
-    arr(2.40, 3.38, 2.40, 2.50, C['sky'])
-    arr(9.60, 3.38, 9.60, 2.50, C['amber'])
-    arr(4.40, 3.38, 7.60, 2.50, C['slate'], lw=1.1, ls='--')
-    arr(7.60, 3.38, 4.40, 2.50, C['slate'], lw=1.1, ls='--')
-    arr(2.95, 1.48, 3.35, 1.26, C['teal'])
-    arr(9.05, 1.48, 5.45, 1.26, C['teal'])
-    arr(6.86, 0.72, 7.49, 0.72, C['indigo'], lw=1.7)
+    arr(5.55, 6.02, 5.15, 5.23, C['sky'])
+    arr(6.45, 6.02, 7.20, 5.23, C['amber'])
+    arr(0.85, 3.62, 0.85, 2.63, C['sky'])
+    arr(11.15, 3.62, 11.15, 2.63, C['amber'])
+    arr(5.45, 3.62, 6.75, 2.63, C['slate'], lw=1.1, ls='--')
+    arr(6.55, 3.62, 5.35, 2.63, C['slate'], lw=1.1, ls='--')
+    arr(2.95, 1.52, 3.35, 1.25, C['teal'])
+    arr(9.05, 1.52, 5.45, 1.25, C['teal'])
+    arr(6.91, 0.68, 7.44, 0.68, C['indigo'], lw=1.7)
 
     # --- Panel B: 2x2 Tier 2 Stage Waterfall for Parallel Hybrid across all 4 datasets
     gs_r = gs[1].subgridspec(2, 2, hspace=0.54, wspace=0.18)
@@ -1022,7 +1025,7 @@ def make_fig7():
 
     ax.set_xscale('log')
     ax.set_yscale('log')
-    ax.set_xlabel(r'Per-Channel Pooled Defect $D_{\mathrm{pool}}^{D_4}$ (log, ↓ lower is better)')
+    ax.set_xlabel(r'Per-Channel Pooled Defect $D_{\mathrm{pool}}^{\mathrm{pc},D_4}$ (log, ↓ lower is better)')
     ax.set_ylabel(r'Prediction Disagreement $1 - \mathrm{Agree}_{D_4}$ (log, ↓ better)')
     ax.set_title('C. Pooled Defect Tracks Disagreement Best')
     ax.grid(True, linestyle='--')
@@ -1064,7 +1067,7 @@ def make_fig8():
             acc_deltas.append((mstd(s_ae, 'acc')[0] - mstd(s_aug, 'acc')[0]) * 100)
 
         bars = ax.bar(x + (k - 1)*w, ratios, width=w*0.84, color=arch_cols[a], edgecolor='#FFF',
-                      label=a.upper() if a != 'hybrid' else 'Hybrid', zorder=3)
+                      label={'cnn': 'CNN', 'vit': 'ViT', 'hybrid': 'Hybrid'}[a], zorder=3)
         for i, (rat, da) in enumerate(zip(ratios, acc_deltas)):
             ax.text(x[i] + (k - 1)*w, rat * 1.13, f'{rat:.0f}×\n{da:+.1f}',
                     ha='center', va='bottom', fontsize=6.4, fontweight='bold', color='#1E293B')
@@ -1147,8 +1150,8 @@ def make_fig9():
     x = np.array([0.0, 1.0, 2.25, 3.25])
     w = 0.26
     cfgs = [
-        (r'Fused ($\lambda=1$)',          C['emerald'], lambda ds, arm: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']==arm)]),
-        (r'Fused ($\lambda=3$, matched)', C['sky'],     lambda ds, arm: l3[(l3['dataset']==ds)&(l3['arm']==arm)]),
+        (r'Fused ($\lambda_e=1$)',          C['emerald'], lambda ds, arm: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']==arm)]),
+        (r'Fused ($\lambda_e=3$, matched)', C['sky'],     lambda ds, arm: l3[(l3['dataset']==ds)&(l3['arm']==arm)]),
         (r'Both ($1\!+\!1\!+\!1$)',       C['coral'],   lambda ds, arm: pb[(pb['dataset']==ds)&(pb['arm']==arm)]),
     ]
     for k, (lab, col, fn) in enumerate(cfgs):
@@ -1166,8 +1169,8 @@ def make_fig9():
                 ax.text(xpos[i], means[i] + stds[i] + 1.8, f'{cnn_d[i]:.2f}',
                         ha='center', va='bottom', fontsize=9.6, fontweight='bold', color='#991B1B')
             elif k == 1:
-                y_off = 5.2 if i == 1 else 1.8
-                ax.text(xpos[i] + (0.04 if i == 1 else 0.0), means[i] + stds[i] + y_off, f'{cnn_d[i]:.2f}',
+                y_off = 6.6 if i == 1 else 1.8
+                ax.text(xpos[i] + (0.05 if i == 1 else 0.0), means[i] + stds[i] + y_off, f'{cnn_d[i]:.2f}',
                         ha='center', va='bottom', fontsize=9.6, color='#0369A1', fontweight='bold')
 
     pets_none = mstd(t2[(t2['dataset']=='pets')&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']=='none')], 'acc')[0]*100
@@ -1292,7 +1295,7 @@ def make_fig9():
                        ms=5.8*mk_scale, lw=2.4 if (bb=='ours' and ds=='pets') else (1.9 if bb=='ours' else 1.6),
                        ls=ls, color=BB_COLORS[bb], alpha=0.95 if ds=='pets' else 0.74)
 
-    ax_c2.annotate('Hybrid recovers at $\\lambda=0.1$\n(−6.2 pp Pets, −4.8 C100)',
+    ax_c2.annotate('Hybrid recovers at $\\lambda_e=0.1$\n(−6.2 pp Pets, −4.8 C100)',
                    xy=(1, -6.18), xytext=(1.15, 2.5),
                    fontsize=9.2, fontweight='bold', color='#065F46',
                    arrowprops=dict(arrowstyle='->', color=C['emerald'], lw=1.1),
