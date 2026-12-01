@@ -2,7 +2,6 @@
 
 Code, complete experimental data release, publication figure generator, and Overleaf-ready JMLR manuscript.
 
-> **Status:** Private research repository (pre-submission draft prepared for JMLR).
 
 ---
 
