@@ -1,6 +1,6 @@
 # Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering
 
-Code, complete experimental data release, publication figure generator, and Overleaf-ready JMLR manuscript.
+Code, complete experimental data release, publication figure generator, and manuscript.
 
 
 ---
