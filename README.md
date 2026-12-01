@@ -152,7 +152,8 @@ See [paper/README.md](paper/README.md) for switching to the official `jmlr2e.sty
 @article{hajbi2026closing,
   title={Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering},
   author={Hajbi, Anas},
-  journal={Manuscript prepared for submission to the Journal of Machine Learning Research (JMLR)},
+  journal={Preprint},
   year={2026}
 }
 ```
+
