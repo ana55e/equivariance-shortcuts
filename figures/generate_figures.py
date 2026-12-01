@@ -179,28 +179,32 @@ def make_fig1():
         if ratio > 2.2:
             mid = np.sqrt(dn * dt)
             gap_str = f'{ratio:.1f}× gap' if ratio < 3.5 else f'{ratio:.0f}× gap'
-            ax.text(mid, i - 0.30, gap_str, ha='center', va='bottom',
-                    fontsize=9.8, fontweight='bold', color=C['coral'])
+            if i == 5:
+                ax.text(mid, i + 0.22, gap_str, ha='center', va='top',
+                        fontsize=9.6, fontweight='bold', color=C['coral'])
+            else:
+                ax.text(mid, i - 0.28, gap_str, ha='center', va='bottom',
+                        fontsize=9.6, fontweight='bold', color=C['coral'])
         elif is_chan:
             ax.text(max(dn, dt) * 1.24, i, f'{dt:.3f} (≈1×)', ha='left', va='center',
-                    fontsize=9.8, fontweight='bold', color=C['emerald'])
+                    fontsize=9.6, fontweight='bold', color=C['emerald'])
 
     ax.scatter(d_naive, y_pos, s=56, color='#FFFFFF', edgecolor=C['navy'], lw=1.7, zorder=4, label=r'Naive global $D_{\mathrm{pat}}$')
-    ax.scatter(d_true, y_pos, s=62, color=C['coral'], edgecolor='#FFFFFF', lw=0.7, zorder=5, label=r'True per-channel $D_{\mathrm{pc}}$')
+    ax.scatter(d_true, y_pos, s=62, color=C['coral'], edgecolor='#FFFFFF', lw=0.7, zorder=5, label=r'True $D_{\mathrm{pc}}$ (baseline)')
     chan_idx = [i for i, l in enumerate(labels) if 'Channel' in l]
-    ax.scatter([d_true[i] for i in chan_idx], chan_idx, s=66, color=C['emerald'], edgecolor='#FFFFFF', lw=0.7, zorder=6)
+    ax.scatter([d_true[i] for i in chan_idx], chan_idx, s=66, color=C['emerald'], edgecolor='#FFFFFF', lw=0.7, zorder=6, label=r'True $D_{\mathrm{pc}}$ (Channel, ours)')
 
     ax.set_xscale('log')
     ax.set_xlim(1.3e-3, 1.35)
-    ax.set_ylim(-0.7, len(entries) - 0.35)
+    ax.set_ylim(-0.7, len(entries) + 0.95)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels, fontsize=9.8)
-    ax.tick_params(axis='x', labelsize=9.8)
+    ax.set_yticklabels(labels, fontsize=9.6)
+    ax.tick_params(axis='x', labelsize=9.6)
     ax.invert_yaxis()
     ax.set_xlabel('Horizontal-Flip Equivariance Defect (log, ↓ lower is better)', fontsize=10.4)
     ax.set_title('A. Illusion vs. Reality: Naive Global $D_{\\mathrm{pat}}$ vs. True Per-Channel $D_{\\mathrm{pc}}$ (60e C10)', fontsize=11.0, fontweight='bold')
     ax.grid(True, axis='x', linestyle='--')
-    ax.legend(loc='lower left', fontsize=9.6, ncol=2, columnspacing=1.0, handletextpad=0.4)
+    ax.legend(loc='lower center', fontsize=9.1, ncol=3, columnspacing=0.9, handletextpad=0.35)
 
     # --- Panel B (bottom left): Exploit Phase Space (eff_channels vs fixed_frac)
     ax = fig.add_subplot(gs[1, 0])
@@ -282,7 +286,7 @@ def make_fig1():
 
     ax.set_xscale('log')
     ax.set_xlim(1.5e-3, 1.0)
-    ax.set_ylim(71.2, 84.8)
+    ax.set_ylim(69.6, 84.8)
     ax.tick_params(labelsize=9.6)
     ax.set_xlabel(r'True Flip Defect $D_{\mathrm{pc}}$ (log, ↓)', fontsize=10.2)
     ax.set_ylabel('CIFAR-10 Test Acc (%, ↑)', fontsize=10.2)
@@ -290,17 +294,17 @@ def make_fig1():
     ax.grid(True, linestyle='--')
 
     handles = [
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['navy'], ms=6.8, label='Hybrid'),
-        Line2D([0], [0], marker='s', color='w', markerfacecolor=C['navy'], ms=6.2, label='CNN'),
-        Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=6.8, label='ViT'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['slate'], ms=6.8, label='None'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['sky'], ms=6.8, label='Aug'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['coral'], ms=6.8, label='Split AE'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['violet'], ms=6.8, label='SER AE'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['emerald'], ms=6.8, label='Ch AE'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['navy'], ms=6.2, label='Hybrid'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['slate'], ms=6.2, label='None'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=C['navy'], ms=5.8, label='CNN'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['sky'], ms=6.2, label='Aug'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor=C['navy'], ms=6.2, label='ViT'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['coral'], ms=6.2, label='Split AE'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['violet'], ms=6.2, label='SER AE'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C['emerald'], ms=6.2, label='Ch AE'),
     ]
-    ax.legend(handles=handles, loc='lower left', ncol=2, fontsize=8.6, columnspacing=0.55,
-              handletextpad=0.3, borderpad=0.22, labelspacing=0.18)
+    ax.legend(handles=handles, loc='lower left', ncol=4, fontsize=7.9, columnspacing=0.45,
+              handletextpad=0.22, borderpad=0.22, labelspacing=0.18)
 
     save_fig(fig, 'fig1_reward_hacking_taxonomy')
 
@@ -490,8 +494,17 @@ def make_fig3():
     for i in range(len(groups)):
         diff = hs_m[i] - none_m[i]
         col = C['coral'] if i % 2 == 0 else '#065F46'
-        top = max(none_m[i], hs_m[i]) + 1.3
-        ax.text(x[i], top, f'{diff:+.2f}', ha='center', va='bottom', fontsize=7.5, fontweight='bold', color=col)
+        x_bar = x[i] + w/2
+        top = max(none_m[i] + none_s[i], hs_m[i] + hs_s[i]) + 1.4
+        if none_m[i] - hs_m[i] > 2.5:
+            ax.annotate(f'{diff:+.2f}',
+                        xy=(x_bar, hs_m[i] + hs_s[i] + 0.6),
+                        xytext=(x_bar, top + 0.3),
+                        ha='center', va='bottom', fontsize=7.5, fontweight='bold', color=col,
+                        arrowprops=dict(arrowstyle='->', color=col, lw=0.95, shrinkA=1, shrinkB=1))
+        else:
+            ax.text(x_bar, top, f'{diff:+.2f}', ha='center', va='bottom',
+                    fontsize=7.5, fontweight='bold', color=col)
 
     ax.set_xticks(x)
     ax.set_xticklabels(groups, fontsize=7.6, fontweight='bold')
@@ -1147,13 +1160,14 @@ def make_fig9():
         ('C100\nEqui',     'cifar100', 'equi'),
         ('C100\nAE',       'cifar100', 'augequi'),
     ]
-    x = np.array([0.0, 1.0, 2.25, 3.25])
-    w = 0.26
+    x = np.array([0.0, 1.18, 2.60, 3.78])
+    w = 0.29
     cfgs = [
         (r'Fused ($\lambda_e=1$)',          C['emerald'], lambda ds, arm: t2[(t2['dataset']==ds)&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']==arm)]),
         (r'Fused ($\lambda_e=3$, matched)', C['sky'],     lambda ds, arm: l3[(l3['dataset']==ds)&(l3['arm']==arm)]),
         (r'Both ($1\!+\!1\!+\!1$)',       C['coral'],   lambda ds, arm: pb[(pb['dataset']==ds)&(pb['arm']==arm)]),
     ]
+    txt_cols = ['#065F46', '#0369A1', '#991B1B']
     for k, (lab, col, fn) in enumerate(cfgs):
         means, stds, cnn_d = [], [], []
         for _, ds, arm in groups:
@@ -1162,28 +1176,28 @@ def make_fig9():
             means.append(m * 100); stds.append(s * 100)
             cnn_d.append(get_cnn_br(sub))
         xpos = x + (k - 1) * w
-        ax.bar(xpos, means, width=w*0.88, yerr=stds, color=col, capsize=2.4,
+        ax.bar(xpos, means, width=w*0.86, yerr=stds, color=col, capsize=2.2,
                edgecolor='#FFFFFF', lw=0.6, label=lab, zorder=3)
         for i in range(len(groups)):
-            if k == 2:
-                ax.text(xpos[i], means[i] + stds[i] + 1.8, f'{cnn_d[i]:.2f}',
-                        ha='center', va='bottom', fontsize=9.6, fontweight='bold', color='#991B1B')
-            elif k == 1:
-                y_off = 6.6 if i == 1 else 1.8
-                ax.text(xpos[i] + (0.05 if i == 1 else 0.0), means[i] + stds[i] + y_off, f'{cnn_d[i]:.2f}',
-                        ha='center', va='bottom', fontsize=9.6, color='#0369A1', fontweight='bold')
+            lbl_txt = f'{cnn_d[i]:.2f}'.lstrip('0')
+            y_base = means[i] + stds[i] + 1.4
+            if k == 0 and i in (2, 3):
+                y_base += 2.2
+            ax.text(xpos[i], y_base, lbl_txt,
+                    ha='center', va='bottom', fontsize=8.8, fontweight='bold', color=txt_cols[k])
 
     pets_none = mstd(t2[(t2['dataset']=='pets')&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']=='none')], 'acc')[0]*100
     c100_none = mstd(t2[(t2['dataset']=='cifar100')&(t2['frac']==0.01)&(t2['backbone']=='ours')&(t2['arm']=='none')], 'acc')[0]*100
-    ax.plot([-0.42, 1.42], [pets_none, pets_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
-    ax.plot([1.83, 3.67], [c100_none, c100_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
-    ax.text(0.5, pets_none + 1.6, f'None ({pets_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
-    ax.text(2.75, c100_none + 1.6, f'None ({c100_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
-    ax.axvline(1.625, color='#CBD5E1', ls=':', lw=1.1)
+    ax.plot([-0.46, 1.64], [pets_none, pets_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
+    ax.plot([2.14, 4.24], [c100_none, c100_none], color=C['slate'], ls='--', lw=1.4, zorder=4)
+    ax.text(0.59, pets_none + 1.6, f'None ({pets_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
+    ax.text(3.19, c100_none + 1.6, f'None ({c100_none:.1f}%)', ha='center', va='bottom', fontsize=9.5, fontweight='bold', color=C['slate'])
+    ax.axvline(1.89, color='#CBD5E1', ls=':', lw=1.1)
 
     ax.set_xticks(x)
     ax.set_xticklabels([g[0] for g in groups], fontsize=9.8, fontweight='bold')
     ax.tick_params(axis='y', labelsize=9.8)
+    ax.set_xlim(-0.56, 4.34)
     ax.set_ylim(0, 93)
     ax.set_ylabel('Parallel Hybrid Acc (%, ↑)', fontsize=10.2)
     ax.set_title('A. Attachment Test (Numbers: CNN $D_{\\mathrm{pc}}$)', fontsize=10.8, fontweight='bold')

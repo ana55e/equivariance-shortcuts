@@ -537,7 +537,7 @@ We run three controlled interventions on the exact same $f=0.01$ splits and seed
   \centering
   \includegraphics[width=\textwidth]{figures/fig9_causal_controls.pdf}
   \caption{\textbf{Controlled $f=0.01$ Tier-2 interventions (3-seed mean $\pm$ std).}
-  \textbf{(A) Attachment intervention (\texttt{t2\_phi\_both} vs.\ \texttt{t2\_le3\_ours}):} Keeping $\lambda_e=3$ on \texttt{fused} leaves \texttt{cnn\_branch} anchored ($0.62$--$0.71$, blue numbers) and stays within $8$\,pp of $\lambda_e=1$. Applying $\lambda_e=1$ on \texttt{fused} plus $\lambda_e=1$ on each branch drives both branches down (\texttt{cnn\_branch} $0.03$--$0.16$, red numbers) and collapses accuracy to monolithic levels.
+  \textbf{(A) Attachment intervention (\texttt{t2\_phi\_both} vs.\ \texttt{t2\_le3\_ours}):} Keeping $\lambda_e=1$ or $\lambda_e=3$ on \texttt{fused} leaves \texttt{cnn\_branch} anchored ($0.62$--$0.72$, green/blue numbers) and stays within $8$\,pp of $\lambda_e=1$. Applying $\lambda_e=1$ on \texttt{fused} plus $\lambda_e=1$ on each branch drives both branches down (\texttt{cnn\_branch} $0.03$--$0.16$, red numbers) and collapses accuracy to monolithic levels.
   \textbf{(B) True (\texttt{hflip}) vs.\ false ($D_4$) symmetry (\texttt{t2\_flip}):} Monolithic CoAtNet-0 and ViT-S/16 still degrade sharply under true \texttt{hflip AE}, whereas Parallel Hybrid preserves Pets ($62.2\%$) and improves CIFAR-100 ($+1.6$\,pp).
   \textbf{(C1--C2) $\lambda_e$ sweep (\texttt{equi} arm, $\lambda_e=3$ on Parallel Hybrid only):} On PCam (C1), $\lambda_e=0.1$ improves CoAtNet-0 and ViT-S/16 while Hybrid stays flat. On Pets/C100 (C2), $\lambda_e=0.1$ restores Parallel Hybrid while monolithic backbones still drop sharply.}
   \label{fig:fig9}
