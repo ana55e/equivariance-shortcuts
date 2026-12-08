@@ -150,10 +150,16 @@ See [paper/README.md](paper/README.md) for switching to the official `jmlr2e.sty
 
 ```bibtex
 @article{hajbi2026closing,
-  title={Closing Equivariance Shortcuts: Per-Channel Normalized Regularization, Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering},
-  author={Hajbi, Anas},
-  journal={Preprint},
-  year={2026}
+  title         = {Closing Equivariance Shortcuts: Per-Channel Normalized Regularization,
+                   Cross-Architecture Symmetry Transfer, and Modular Equivariance Buffering},
+  author        = {Hajbi, Anas},
+  journal       = {arXiv preprint arXiv:2612.08152},
+  year          = {2026},
+  eprint        = {2612.08152},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},          
+  doi           = {10.48550/arXiv.2612.08152},
+  url           = {https://arxiv.org/abs/2612.08152}
 }
 ```
 
